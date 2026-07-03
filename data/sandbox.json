@@ -1,0 +1,17 @@
+{
+  "_comment": "Two economics models via a toggle (mode). shares — by project value: fractions of R (installer_share/foreman_share/overhead_pct 0..1; subcontractor_cost absolute $). hourly — by hourly rate: (installers×installer_rate + foremen×foreman_rate) × hours_per_day × days; rates are fully burdened $/hr (wage+taxes+insurance). min_margin — the GO verdict threshold (%). Adjusted by the sandbox sliders; defaults apply outside the sandbox.",
+  "currency": "USD",
+  "mode": "shares",
+  "min_margin": 60,
+  "installer_share": 0.40,
+  "foreman_share": 0.10,
+  "overhead_pct": 0.03,
+  "subcontractor_cost": 0,
+  "crew": 2,
+  "installers": 2,
+  "foremen": 1,
+  "installer_rate": 50,
+  "foreman_rate": 65,
+  "hours_per_day": 8,
+  "days": 3
+}

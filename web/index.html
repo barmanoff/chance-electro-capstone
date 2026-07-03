@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chance Electro — AI Estimator</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijc2NCAtMjIgMjAwIDIwMCI+CiAgPHBhdGggZD0iTTc5Mi42MyA3MC45NUw3NzYuMDAgNzAuOTVRNzc2LjUwIDY0LjQ3IDc4MC4zNiA1OS43NlE3ODQuMjEgNTUuMDQgNzkwLjYyIDUyLjUyUTc5Ny4wMiA1MC4wMCA4MDUuMDIgNTAuMDBMODA1LjAyIDUwLjAwUTgxMi42NSA1MC4wMCA4MTguMzcgNTIuMzBRODI0LjEwIDU0LjYxIDgyNy4yNiA1OC42OFE4MzAuNDMgNjIuNzQgODMwLjQzIDY4LjE0TDgzMC40MyA2OC4xNFE4MzAuNDMgNzIuMzkgODI4LjA5IDc1Ljk5UTgyNS43NSA3OS41OSA4MjAuODYgODMuMDFRODE1Ljk2IDg2LjQzIDgwOC4xMSA4OS45Nkw4MDguMTEgODkuOTZMNzk0LjM2IDk2LjMwTDc5NC4wMCA5Mi4xMkw4MzEuODcgOTIuMTJMODMxLjg3IDEwNS4yMkw3NzcuMzcgMTA1LjIyTDc3Ny4zNyA5My43MEw4MDAuNjIgODAuOTZRODA1Ljg4IDc4LjA4IDgwOC42OSA3Ni4xN1E4MTEuNTAgNzQuMjYgODEyLjY1IDcyLjY0UTgxMy44MCA3MS4wMiA4MTMuODAgNjkuMTVMODEzLjgwIDY5LjE1UTgxMy44MCA2Ny4yMSA4MTIuNzIgNjUuNzdRODExLjY0IDY0LjMzIDgwOS41MiA2My41NFE4MDcuMzkgNjIuNzQgODA0LjM3IDYyLjc0TDgwNC4zNyA2Mi43NFE4MDAuNDEgNjIuNzQgNzk3LjkyIDYzLjg2UTc5NS40NCA2NC45OCA3OTQuMTggNjYuODVRNzkyLjkyIDY4LjcyIDc5Mi42MyA3MC45NUw3OTIuNjMgNzAuOTVaTTg2Ni41MCA1MS4yMkw4ODcuNjcgNTEuMjJMODg3LjY3IDEwNS4yMkw4NzEuMTEgMTA1LjIyTDg3MS4xMSA1OC42NEw4NzUuODYgNTguNjRMODQ4Ljc5IDg4LjUyTDg0OC43MiA4My40MUw4OTUuODEgODMuNDFMODk1LjgxIDk1LjU4TDgzNi43NyA5NS41OEw4MzYuNzcgODMuODRMODY2LjUwIDUxLjIyWk05MjYuMTIgMTA1LjIyTDkwNi43NSAxMDUuMjJMOTM2LjM0IDU5LjcyTDkzNi4zNCA2NC4zM0w4OTkuNDEgNjQuMzNMODk5LjQxIDUxLjIyTDk1MS43NSA1MS4yMkw5NTEuNzUgNjQuNTRMOTI2LjEyIDEwNS4yMloiIGZpbGw9IiNFODQ4MEYiLz4KPC9zdmc+Cg==">
+<meta name="description" content="Turn a photo, voice note, or even a napkin sketch into a priced electrical estimate and a client-ready proposal in minutes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chance Electro">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Chance Electro - AI Estimator">
+<meta property="og:description" content="Turn a photo, voice note, or even a napkin sketch into a priced electrical estimate and a client-ready proposal in minutes.">
+<meta property="og:url" content="https://electro.team247.online/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chance Electro - AI Estimator">
+<meta name="twitter:description" content="Turn a photo, voice note, or even a napkin sketch into a priced electrical estimate and a client-ready proposal in minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/vendor/tailwindcss-play.js"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { primary: {
+        50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',
+        DEFAULT:'#2563eb',600:'#1d4ed8',700:'#1e40af',800:'#1e3a8a',900:'#172554' } },
+      fontFamily: { sans: ['"Plus Jakarta Sans"','ui-sans-serif','system-ui','sans-serif'] },
+      boxShadow: { card:'0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px -1px rgba(0,0,0,0.04)' },
+    } },
+  };
+</script>
+<script src="/vendor/lucide.min.js"></script>
+<style type="text/tailwindcss">
+  @layer base {
+    body { @apply bg-[#F5F7FA] text-gray-900 antialiased; font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif; }
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-thumb { background:#D1D5DB; border-radius:3px; }
+    button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input[type="range"]:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid rgba(37,99,235,.6); outline-offset: 2px; border-radius: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+  @layer components {
+    .card { @apply bg-white rounded-xl border border-gray-100 shadow-card; }
+    .btn-primary { @apply bg-primary text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-primary-600 transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary flex items-center justify-center gap-2; }
+    .btn-ghost { @apply bg-white text-gray-600 font-semibold px-5 py-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors text-sm flex items-center justify-center gap-2; }
+    .input { @apply w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all bg-white; }
+  }
+  @layer utilities { .font-600{font-weight:600} .font-700{font-weight:700} .font-800{font-weight:800} }
+  @media print {
+    .no-print { display:none !important; }
+    body { background:#fff; }
+    #doc-print { display:block !important; }
+    .card { box-shadow:none; border:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- App header -->
+<div class="no-print px-6 py-4 border-b border-gray-100 bg-white">
+  <div class="max-w-4xl mx-auto flex items-center gap-3">
+    <div class="w-9 h-9 rounded-xl bg-primary-50 flex items-center justify-center">
+      <i data-lucide="calculator" class="text-primary" style="width:18px;height:18px"></i>
+    </div>
+    <div>
+      <h1 class="text-lg font-800 text-gray-900">AI Estimator</h1>
+      <p class="text-xs text-gray-400">Chance Electro — estimate and proposal, step by step</p>
+    </div>
+  </div>
+</div>
+
+<!-- Stepper -->
+<div class="no-print bg-white border-b border-gray-100">
+  <div id="stepper" class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-1 overflow-x-auto"></div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+
+  <!-- STEP 1 — Client & project -->
+  <section data-step="1" class="hidden">
+    <div class="card p-4 sm:p-6 space-y-5">
+      <div>
+        <h2 class="text-base font-800 text-gray-900">Client & project</h2>
+        <p class="text-sm text-gray-400 mt-0.5">Who the proposal is for. This info goes into the client documents.</p>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-700 text-gray-500 uppercase tracking-wider">Saved project</label>
+          <button type="button" id="newClientBtn" class="text-xs font-600 text-primary hover:underline flex items-center gap-1"><i data-lucide="plus" style="width:13px;height:13px"></i> Add new client</button>
+        </div>
+        <div id="demoCards" class="grid sm:grid-cols-2 gap-2"></div>
+        <p class="text-xs text-gray-400 mt-2">…or fill in the fields below and click "Next" to start a new project.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-700 text-gray-500 uppercase tracking-wider block mb-1.5">Client</label>
+          <input id="clientName" class="input" placeholder="e.g. Acme LLC / John Smith">
+        </div>
+        <div>
+          <label class="text-xs font-700 text-gray-500 uppercase tracking-wider block mb-1.5">Project / job site</label>
+          <input id="projectName" class="input" placeholder="e.g. Retail store, 2nd floor">
+        </div>
+        <div>
+          <label class="text-xs font-700 text-gray-500 uppercase tracking-wider block mb-1.5">Client address (Bill-To)</label>
+          <input id="clientAddress" class="input" placeholder="e.g. 1200 Main St, Austin, TX 78701">
+        </div>
+        <div>
+          <label class="text-xs font-700 text-gray-500 uppercase tracking-wider block mb-1.5">Job site address <span class="text-gray-300 normal-case font-400">(if different)</span></label>
+          <input id="jobAddress" class="input" placeholder="if blank, same as client address">
+        </div>
+      </div>
+    </div>
+    <div class="no-print flex justify-end mt-5">
+      <button class="btn-primary" onclick="go(2)">Next <i data-lucide="arrow-right" style="width:15px;height:15px"></i></button>
+    </div>
+  </section>
+
+  <!-- STEP 2 — Input -->
+  <section data-step="2" class="hidden">
+    <div class="card p-4 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base font-800 text-gray-900">Project input</h2>
+        <p class="text-sm text-gray-400 mt-0.5">Dictate, upload a file (PNG, JPG, PDF, XLSX, DOCX), or describe the project.</p>
+      </div>
+      <div class="flex gap-2" id="tabs">
+        <button data-tab="voice"  class="tab flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-700 border transition-colors"><i data-lucide="mic" style="width:15px;height:15px"></i> Dictate</button>
+        <button data-tab="upload" class="tab flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-700 border transition-colors"><i data-lucide="upload" style="width:15px;height:15px"></i> Upload</button>
+        <button data-tab="text"   class="tab flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-700 border transition-colors"><i data-lucide="type" style="width:15px;height:15px"></i> Describe</button>
+      </div>
+
+      <div id="pane-upload" class="hidden">
+        <input id="file" type="file" class="hidden" accept=".png,.jpg,.jpeg,.pdf,.xlsx,.docx,image/png,image/jpeg,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <button id="uploadBtn" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-primary bg-primary-50 text-primary hover:bg-primary-100 font-600 transition-colors">
+          <i data-lucide="upload" style="width:16px;height:16px"></i> <span id="uploadLabel">Choose a file — PNG, JPG, PDF, XLSX, or DOCX</span>
+        </button>
+        <ul id="fileList" class="mt-2 space-y-1"></ul>
+      </div>
+      <div id="pane-voice" class="hidden">
+        <div class="flex flex-col items-center gap-2 py-3 rounded-xl border-2 border-dashed border-primary/40 bg-primary-50/40">
+          <button id="micBtn" aria-label="Start voice input" class="w-14 h-14 rounded-full flex items-center justify-center border border-gray-200 text-gray-400 hover:text-primary hover:border-primary transition-colors"><i data-lucide="mic" style="width:22px;height:22px"></i></button>
+          <p id="micHint" class="text-xs text-primary font-600">Tap the mic and describe the project</p>
+        </div>
+      </div>
+      <div id="pane-text" class="hidden"><p class="text-xs text-primary font-600">↓ Describe the project in the field below</p></div>
+
+      <div>
+        <label class="text-xs text-gray-400 mb-1 flex items-center gap-1"><i data-lucide="file-text" style="width:12px;height:12px"></i> Project description</label>
+        <textarea id="desc" class="input min-h-[110px] text-sm" placeholder="Room type, area, scope of work, materials…"></textarea>
+      </div>
+      <div id="wizErr" class="hidden flex items-start gap-2 text-sm text-red-600 bg-red-50 rounded-lg p-3">
+        <i data-lucide="alert-circle" style="width:16px;height:16px" class="flex-shrink-0 mt-0.5"></i> <span></span>
+      </div>
+    </div>
+    <div class="no-print flex justify-between mt-5">
+      <button class="btn-ghost" onclick="go(1)"><i data-lucide="arrow-left" style="width:15px;height:15px"></i> Back</button>
+      <button id="analyzeBtn" class="btn-primary" disabled><span>Analyze</span> <i data-lucide="wand-2" style="width:15px;height:15px"></i></button>
+    </div>
+  </section>
+
+  <!-- STEP 3 — Review -->
+  <section data-step="3" class="hidden">
+    <div class="card p-4 sm:p-6 space-y-5">
+      <div>
+        <h2 class="text-base font-800 text-gray-900">Review the analysis</h2>
+        <p class="text-sm text-gray-400 mt-0.5">Here's what AI read from your data. Review and correct it — your edits flow into the estimate.</p>
+      </div>
+      <div>
+        <div class="text-xs font-700 text-gray-500 uppercase tracking-wider mb-2">Rooms & devices</div>
+        <!-- Desktop column headers (hidden on mobile — each field is labeled there) -->
+        <div class="hidden md:flex md:items-center md:gap-3 px-2.5 mb-1 text-[10px] font-700 text-gray-400 uppercase tracking-wide">
+          <span class="flex-1 min-w-0 pl-1">Room</span>
+          <span class="flex gap-2 shrink-0">
+            <span class="w-20 text-center">Recept.</span>
+            <span class="w-20 text-center">Switches</span>
+            <span class="w-20 text-center">Lights</span>
+            <span class="w-20 text-center">Cable, ft</span>
+          </span>
+          <span class="w-[15px] ml-0.5"></span>
+        </div>
+        <div id="roomsBody" class="space-y-2 md:space-y-1"></div>
+        <button id="addRoom" class="mt-2 text-xs text-gray-500 hover:text-primary flex items-center gap-1"><i data-lucide="plus" style="width:12px;height:12px"></i> Add room</button>
+      </div>
+      <div>
+        <label class="text-xs font-700 text-gray-500 uppercase tracking-wider block mb-1.5">Electrical panel</label>
+        <input id="panelField" class="input text-sm">
+      </div>
+      <div>
+        <div class="text-xs font-700 text-gray-500 uppercase tracking-wider mb-2">Work items</div>
+        <!-- Desktop column headers -->
+        <div class="hidden md:flex md:items-center md:gap-3 px-2.5 mb-1 text-[10px] font-700 text-gray-400 uppercase tracking-wide">
+          <span class="flex-1 min-w-0 pl-1">Operation</span>
+          <span class="flex gap-2 shrink-0">
+            <span class="w-20 text-center">Unit</span>
+            <span class="w-24 text-center">Qty</span>
+          </span>
+          <span class="w-[15px] ml-0.5"></span>
+        </div>
+        <div id="worksBody" class="space-y-2 md:space-y-1"></div>
+        <button id="addWork" class="mt-2 text-xs text-gray-500 hover:text-primary flex items-center gap-1"><i data-lucide="plus" style="width:12px;height:12px"></i> Add work item</button>
+      </div>
+    </div>
+    <div class="no-print flex justify-between mt-5">
+      <button class="btn-ghost" onclick="go(2)"><i data-lucide="arrow-left" style="width:15px;height:15px"></i> Back</button>
+      <button class="btn-primary" onclick="go(4)">Next <i data-lucide="arrow-right" style="width:15px;height:15px"></i></button>
+    </div>
+  </section>
+
+  <!-- STEP 4 — Questions -->
+  <section data-step="4" class="hidden">
+    <div class="card p-4 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base font-800 text-gray-900" id="quizTitle">Clarifying questions</h2>
+        <p class="text-sm text-gray-400 mt-0.5">Pick an option or write your own — it refines the estimate.</p>
+      </div>
+      <div id="questions" class="space-y-4"></div>
+      <div id="buildErr" class="hidden flex items-start gap-2 text-sm text-red-600 bg-red-50 rounded-lg p-3">
+        <i data-lucide="alert-circle" style="width:16px;height:16px" class="flex-shrink-0 mt-0.5"></i> <span></span>
+      </div>
+    </div>
+    <div class="no-print flex justify-between mt-5">
+      <button class="btn-ghost" onclick="go(3)"><i data-lucide="arrow-left" style="width:15px;height:15px"></i> Back</button>
+      <button id="buildBtn" class="btn-primary"><span>Build estimate</span> <i data-lucide="list-checks" style="width:15px;height:15px"></i></button>
+    </div>
+  </section>
+
+  <!-- STEP 5 — Estimate + Sandbox (single screen) -->
+  <section data-step="5" class="hidden space-y-5">
+    <!-- Estimate -->
+    <div class="card overflow-hidden">
+      <div class="px-4 sm:px-5 py-3 border-b border-gray-100 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-800 text-gray-900">Estimate — what the client receives</h2>
+          <span id="lineCount" class="text-xs text-gray-400"></span>
+        </div>
+        <button id="addRow" class="flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg border border-dashed border-gray-300 text-xs text-gray-500 hover:border-primary hover:text-primary transition-colors"><i data-lucide="plus" style="width:12px;height:12px"></i> Blank row</button>
+      </div>
+      <!-- Desktop column headers (mobile keeps per-field labels) -->
+      <div class="hidden md:flex items-center gap-2.5 px-3 sm:px-4 pt-2.5 pb-1.5 text-[10px] font-700 text-gray-400 uppercase tracking-wide border-b border-gray-50">
+        <div class="flex items-center gap-2 flex-1 min-w-0"><span class="w-4 shrink-0"></span><span>Description</span></div>
+        <div class="flex gap-2 shrink-0">
+          <span class="w-16 text-center">Unit</span>
+          <span class="w-20 text-center">Qty</span>
+          <span class="w-24 text-center">Price, $</span>
+          <span class="w-24 text-right pr-1">Amount</span>
+        </div>
+        <span class="w-[27px] shrink-0"></span>
+      </div>
+      <div id="rows" class="divide-y divide-gray-50"></div>
+      <div class="border-t border-gray-100 bg-gray-50/80 px-4 sm:px-6 py-4 space-y-1.5">
+        <div class="flex justify-between text-sm text-gray-600"><span>LABOR SUBTOTAL:</span><span class="tabular-nums" id="subtotal">$0.00</span></div>
+        <div class="flex justify-between text-base font-800 text-primary pt-2 border-t border-primary/20 mt-2"><span>TOTAL DUE:</span><span class="tabular-nums" id="grandtotal">$0.00</span></div>
+        <p class="text-xs text-gray-400 pt-1">Sales tax not applied</p>
+      </div>
+    </div>
+
+    <!-- Sandbox (two pay models) -->
+    <div class="card p-4 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 flex-wrap">
+        <div>
+          <h2 class="text-base font-800 text-gray-900">Margin sandbox</h2>
+          <p class="text-sm text-gray-400 mt-0.5">For your eyes only. Two pay models — switch to whichever fits.</p>
+        </div>
+        <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50">
+          <button id="mode_shares" class="modebtn px-3 py-1.5 rounded-md text-xs font-700">% of project</button>
+          <button id="mode_hourly" class="modebtn px-3 py-1.5 rounded-md text-xs font-700">Hourly rate</button>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="space-y-4">
+          <!-- Project price R (shared by both models) -->
+          <div>
+            <div class="flex items-baseline justify-between mb-1">
+              <span class="text-xs font-600 text-gray-500">Project price (R)</span>
+              <button id="sb_reset" class="text-xs text-gray-400 hover:text-primary flex items-center gap-1"><i data-lucide="rotate-ccw" style="width:11px;height:11px"></i> = estimate</button>
+            </div>
+            <input id="sb_price" class="input text-right font-700 tabular-nums mb-2" inputmode="numeric" value="0">
+            <input id="sb_price_range" type="range" min="0" max="50000" step="100" value="0" class="w-full accent-primary cursor-pointer">
+          </div>
+
+          <!-- MODEL A: by project value (shares) -->
+          <div id="panel_shares" class="space-y-4">
+            <div>
+              <div class="flex items-baseline justify-between mb-1"><span class="text-xs font-600 text-gray-500">Crew share</span><span class="text-sm font-700 tabular-nums" id="sb_installer_v">40% · $0</span></div>
+              <input id="sb_installer" type="range" min="0" max="70" step="1" value="40" class="w-full accent-primary cursor-pointer">
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between mb-1"><span class="text-xs font-600 text-gray-500">Foreman share</span><span class="text-sm font-700 tabular-nums" id="sb_foreman_v">10% · $0</span></div>
+              <input id="sb_foreman" type="range" min="0" max="40" step="1" value="10" class="w-full accent-primary cursor-pointer">
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between mb-1"><span class="text-xs font-600 text-gray-500">Installers</span><span class="text-sm font-700 tabular-nums" id="sb_crew_v">2</span></div>
+              <input id="sb_crew" type="range" min="1" max="6" step="1" value="2" class="w-full accent-primary cursor-pointer">
+            </div>
+          </div>
+
+          <!-- MODEL B: by hourly rate (rates × time) -->
+          <div id="panel_hourly" class="space-y-3 hidden">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="text-xs font-600 text-gray-500 block mb-1">Installers</label><input id="hb_installers" type="number" min="0" step="1" value="2" class="input text-right tabular-nums"></div>
+              <div><label class="text-xs font-600 text-gray-500 block mb-1">Foremen</label><input id="hb_foremen" type="number" min="0" step="1" value="1" class="input text-right tabular-nums"></div>
+              <div><label class="text-xs font-600 text-gray-500 block mb-1">Installer rate, $/hr</label><input id="hb_irate" type="number" min="0" step="1" value="50" class="input text-right tabular-nums"></div>
+              <div><label class="text-xs font-600 text-gray-500 block mb-1">Foreman rate, $/hr</label><input id="hb_frate" type="number" min="0" step="1" value="65" class="input text-right tabular-nums"></div>
+              <div><label class="text-xs font-600 text-gray-500 block mb-1">Hours per day</label><input id="hb_hours" type="number" min="1" step="1" value="8" class="input text-right tabular-nums"></div>
+              <div><label class="text-xs font-600 text-gray-500 block mb-1">Days on site</label><input id="hb_days" type="number" min="1" step="1" value="3" class="input text-right tabular-nums"></div>
+            </div>
+            <div>
+              <div class="text-[11px] text-gray-400 mb-1.5">Regional US rates:</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" class="ratepreset px-1 py-1 rounded-md text-[11px] font-700 border border-gray-200 text-gray-600 text-center hover:border-primary hover:text-primary transition-colors" data-i="40" data-f="52">Rural $40/$52</button>
+                <button type="button" class="ratepreset px-1 py-1 rounded-md text-[11px] font-700 border border-gray-200 text-gray-600 text-center hover:border-primary hover:text-primary transition-colors" data-i="50" data-f="65">Avg $50/$65</button>
+                <button type="button" class="ratepreset px-1 py-1 rounded-md text-[11px] font-700 border border-gray-200 text-gray-600 text-center hover:border-primary hover:text-primary transition-colors" data-i="70" data-f="90">Metro $70/$90</button>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400" id="hb_daily">—</p>
+            <p class="text-[11px] text-gray-400 leading-snug">Rate — the fully loaded hourly cost of an employee to the employer (wages + taxes + insurance). US national average: installer ~$50/hr, foreman ~$65/hr.</p>
+          </div>
+
+          <!-- Shared by both models: overhead + subcontractor -->
+          <div>
+            <div class="flex items-baseline justify-between mb-1"><span class="text-xs font-600 text-gray-500">Overhead</span><span class="text-sm font-700 tabular-nums" id="sb_overhead_v">3% · $0</span></div>
+            <input id="sb_overhead" type="range" min="0" max="20" step="0.5" value="3" class="w-full accent-primary cursor-pointer">
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-1"><span class="text-xs font-600 text-gray-500">Subcontractors, $</span><span class="text-sm font-700 tabular-nums" id="sb_sub_v">0%</span></div>
+            <input id="sb_sub" class="input text-right font-700 tabular-nums" inputmode="numeric" value="0">
+          </div>
+          <div class="pt-1 border-t border-gray-100">
+            <div class="flex items-baseline justify-between mb-1"><span class="text-xs font-600 text-gray-500">Target margin <span class="text-gray-400">(GO threshold)</span></span><span class="text-sm font-700 tabular-nums text-primary" id="sb_margin_v">60%</span></div>
+            <input id="sb_margin" type="range" min="30" max="80" step="1" value="60" class="w-full accent-primary cursor-pointer">
+          </div>
+        </div>
+        <div id="econOut" class="space-y-3"></div>
+        <div id="opsLine" class="no-print text-xs text-gray-400 tabular-nums"></div>
+      </div>
+    </div>
+
+    <div class="no-print flex items-center justify-between gap-2">
+      <button class="btn-ghost" onclick="go(4)"><i data-lucide="arrow-left" style="width:15px;height:15px"></i> Back</button>
+      <div class="flex gap-2">
+        <button id="saveDemoBtn" class="btn-ghost"><i data-lucide="bookmark" style="width:15px;height:15px"></i> <span>Save as template</span></button>
+        <button class="btn-primary" onclick="finalize()">Approve & finish <i data-lucide="arrow-right" style="width:15px;height:15px"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 — Documents -->
+  <section data-step="6" class="hidden">
+    <div class="no-print mb-4">
+      <h2 class="text-base font-800 text-gray-900">Client documents</h2>
+      <p class="text-sm text-gray-400 mt-0.5 mb-3">Estimate approved. Pick a document and print / save as PDF (English, US format).</p>
+      <div class="flex flex-wrap gap-2">
+        <button class="docbtn" data-doc="proposal">Proposal</button>
+        <button class="docbtn" data-doc="contract">Contract</button>
+        <button class="docbtn" data-doc="invoice">Invoice</button>
+        <button class="btn-primary ml-auto" onclick="window.print()"><i data-lucide="printer" style="width:15px;height:15px"></i> Print / PDF</button>
+      </div>
+    </div>
+
+    <div id="doc-print" class="card p-5 sm:p-8 text-sm text-gray-800 overflow-x-auto"></div>
+
+    <div class="no-print flex items-center justify-between mt-5 gap-2">
+      <button class="btn-ghost" onclick="go(5)"><i data-lucide="arrow-left" style="width:15px;height:15px"></i> Back to estimate</button>
+      <div class="flex gap-2">
+        <button id="saveDocBtn" class="btn-primary"><i data-lucide="save" style="width:15px;height:15px"></i> <span>Save project</span></button>
+        <button class="btn-ghost" onclick="location.reload()"><i data-lucide="rotate-ccw" style="width:15px;height:15px"></i> New estimate</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = v => v == null ? '—' : '$' + Math.round(Number(v)||0).toLocaleString('en-US', {maximumFractionDigits:0});
+const lineSum = l => Math.round((Number(l.qty)||0) * (Number(l.price)||0));
+const icons = () => window.lucide && lucide.createIcons();
+
+// ── State ──────────────────────────────────────────────────────────────────
+let IMG_B64=null, MEDIA_TYPE=null, PDF_B64=null;
+let OFFICE_B64=null, OFFICE_KIND=null, OFFICE_NAME=null;
+let DRAFT=null, PROJECT=null, GAPS=[], QUIZ={}, QUIZ_PRELOAD=null, LINES=[], DOCS=null, ECON=null, DEMOS=[];
+let sbTimer=null, INV_NUM='', PROP_NUM='';
+
+// ── Stepper (6 steps) ───────────────────────────────────────────────────────
+const STEP_LABELS = ['Client','Input','Review','Questions','Estimate & margin','Done'];
+const N = STEP_LABELS.length;
+let step = 1;
+const reached = new Set([1]);
+
+function renderStepper() {
+  $('stepper').innerHTML = STEP_LABELS.map((label, i) => {
+    const n = i+1, done = reached.has(n) && n < step, active = n === step, canClick = reached.has(n);
+    const circle = active ? 'bg-primary text-white' : done ? 'bg-primary/15 text-primary' : 'bg-gray-100 text-gray-400';
+    const text = active ? 'text-gray-900 font-700' : done ? 'text-primary font-600' : 'text-gray-400 font-600';
+    return `<div class="flex items-center flex-shrink-0" ${active?'data-cur="1"':''}>
+      <button ${canClick?`onclick="go(${n})"`:''} ${active?'aria-current="step"':''} class="flex items-center gap-1.5 ${canClick?'cursor-pointer':'cursor-default'}">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-700 ${circle}">${done?'✓':n}</span>
+        <span class="text-xs ${text} whitespace-nowrap">${label}</span>
+      </button>
+      ${n<N?'<span class="w-5 h-px bg-gray-200 mx-1.5"></span>':''}
+    </div>`;
+  }).join('');
+}
+function go(n) {
+  step = n; reached.add(n);
+  document.querySelectorAll('[data-step]').forEach(s => s.classList.toggle('hidden', +s.dataset.step !== n));
+  renderStepper(); window.scrollTo({top:0, behavior:'smooth'}); icons();
+  const sb=$('stepper'), cur=sb.querySelector('[data-cur="1"]');
+  if (cur) sb.scrollTo({left: cur.offsetLeft - (sb.clientWidth - cur.offsetWidth)/2, behavior:'smooth'});
+}
+
+// ── Step 2: tabs / input ────────────────────────────────────────────────────
+function setTab(t) {
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === t;
+    b.className = 'tab flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-700 border transition-colors '
+      + (on ? 'border-primary bg-primary text-white shadow-sm' : 'border-gray-200 text-gray-500 hover:border-primary/50 hover:text-primary');
+  });
+  ['voice','upload','text'].forEach(p => $('pane-'+p).classList.toggle('hidden', p !== t));
+  icons();
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+
+$('uploadBtn').onclick = () => $('file').click();
+function showFile(fname, ic) {
+  $('uploadLabel').textContent = fname + ' — uploaded';
+  $('fileList').innerHTML = `<li class="flex items-center gap-1.5 text-xs text-gray-500"><i data-lucide="${ic}" class="text-primary" style="width:12px;height:12px"></i><span class="truncate">${fname}</span></li>`;
+  refreshAnalyze(); icons();
+}
+function loadImage(f) {
+  const img = new Image();
+  img.onload = () => {
+    const MAX = 1600, s = Math.min(1, MAX / Math.max(img.width, img.height));
+    const w = Math.round(img.width * s), h = Math.round(img.height * s);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    IMG_B64 = c.toDataURL('image/jpeg', 0.85).split(',')[1];
+    MEDIA_TYPE = 'image/jpeg'; URL.revokeObjectURL(img.src);
+    showFile(f.name, 'image');
+  };
+  img.onerror = () => err('wizErr', 'Could not read the image — try another file');
+  img.src = URL.createObjectURL(f);
+}
+$('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const name = f.name.toLowerCase();
+  const isPdf = f.type === 'application/pdf' || name.endsWith('.pdf');
+  const isDocx = name.endsWith('.docx'), isXlsx = name.endsWith('.xlsx');
+  IMG_B64 = PDF_B64 = OFFICE_B64 = null; MEDIA_TYPE = OFFICE_KIND = OFFICE_NAME = null;
+  err('wizErr', null);
+  if (!isPdf && !isDocx && !isXlsx) { loadImage(f); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    const b64 = r.result.split(',')[1];
+    let ic = 'file-text';
+    if (isPdf)       { PDF_B64 = b64; }
+    else if (isDocx) { OFFICE_B64 = b64; OFFICE_KIND = 'docx'; OFFICE_NAME = f.name; }
+    else if (isXlsx) { OFFICE_B64 = b64; OFFICE_KIND = 'xlsx'; OFFICE_NAME = f.name; ic = 'file-spreadsheet'; }
+    showFile(f.name, ic);
+  };
+  r.readAsDataURL(f);
+};
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec=null, recording=false;
+const MIC_IDLE='w-14 h-14 rounded-full flex items-center justify-center border border-gray-200 text-gray-400 hover:text-primary hover:border-primary transition-colors';
+const MIC_LIVE='w-14 h-14 rounded-full flex items-center justify-center bg-red-500 text-white animate-pulse';
+$('micBtn').onclick = () => {
+  if (!SR) { $('micHint').textContent = 'Voice input works in Chrome. Otherwise use "Describe".'; return; }
+  if (recording) { recording=false; rec && rec.stop(); return; }  // user stopped — do not restart
+  rec = new SR(); rec.lang='en-US'; rec.continuous=true; rec.interimResults=false;
+  rec.onresult = ev => {
+    let chunk='';
+    for (let i=ev.resultIndex; i<ev.results.length; i++) chunk += ev.results[i][0].transcript;
+    if (chunk.trim()) { $('desc').value = ($('desc').value?$('desc').value+' ':'') + chunk.trim(); refreshAnalyze(); }
+  };
+  rec.onerror = ev => { if (ev.error==='not-allowed' || ev.error==='service-not-allowed') { recording=false; $('micHint').textContent='Mic unavailable — use "Describe"'; } };
+  rec.onend = () => {
+    if (recording) { try { rec.start(); return; } catch(e){} }  // keep the mic open across pauses until stop is tapped
+    $('micBtn').className=MIC_IDLE; $('micHint').textContent='Tap the mic and describe the project';
+  };
+  rec.start(); recording=true;
+  $('micBtn').className=MIC_LIVE; $('micHint').textContent='Listening… speak; tap again to stop';
+};
+
+$('desc').oninput = refreshAnalyze;
+function refreshAnalyze() { $('analyzeBtn').disabled = !($('desc').value.trim() || IMG_B64 || PDF_B64 || OFFICE_B64); }
+function err(box, msg) { const b=$(box); if(!msg){b.classList.add('hidden');return;} b.classList.remove('hidden'); b.querySelector('span').textContent=msg; }
+function busyBtn(btn, label, on) { btn.disabled=on; btn.querySelector('span').textContent = on ? label+'…' : label; }
+
+// ── Step 2 → /questions → step 3 ────────────────────────────────────────────
+$('analyzeBtn').onclick = async () => {
+  err('wizErr', null); busyBtn($('analyzeBtn'), 'Analyze', true);
+  try {
+    const r = await fetch('/questions', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ image_base64:IMG_B64, media_type:MEDIA_TYPE, pdf_base64:PDF_B64,
+        office_base64:OFFICE_B64, office_kind:OFFICE_KIND, office_name:OFFICE_NAME, text:$('desc').value.trim() })});
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    DRAFT = d.project; GAPS = d.gaps || []; QUIZ = {};
+    LINES=[]; PROJECT=null; DOCS=null; ECON=null;
+    [4,5,6].forEach(n => reached.delete(n));
+    renderReview(); renderQuestions(); go(3);
+  } catch (e) { err('wizErr', e.message); }
+  finally { busyBtn($('analyzeBtn'), 'Analyze', false); }
+};
+
+// ── Step 3: review (editable) ───────────────────────────────────────────────
+function renderReview() {
+  DRAFT.rooms = DRAFT.rooms || []; DRAFT.work_items = DRAFT.work_items || [];
+  $('panelField').value = DRAFT.panel || '';
+  $('panelField').oninput = () => DRAFT.panel = $('panelField').value;
+  const numF = (i, rm, k, label) => `<label class="block md:w-20">
+      <span class="block text-[10px] text-gray-400 uppercase tracking-wide mb-0.5 md:hidden">${label}</span>
+      <input type="number" min="0" class="rf input !px-2 !py-1.5 text-sm text-center w-full" data-i="${i}" data-k="${k}" value="${rm[k]??0}"></label>`;
+  $('roomsBody').innerHTML = DRAFT.rooms.map((rm, i) => `
+    <div class="relative rounded-xl border border-gray-100 p-3 transition-colors md:flex md:items-center md:gap-3 md:py-2 md:px-2.5 md:hover:border-gray-200">
+      <input class="rf input !py-1.5 text-sm font-600 w-full mb-3 pr-10 md:mb-0 md:flex-1 md:min-w-0 md:pr-2" data-i="${i}" data-k="name" value="${(rm.name||'').replace(/"/g,'&quot;')}" placeholder="Room">
+      <div class="grid grid-cols-2 gap-2 md:flex md:gap-2 md:shrink-0">
+        ${numF(i,rm,'sockets','Recept.')}${numF(i,rm,'switches','Switches')}${numF(i,rm,'lights','Lights')}${numF(i,rm,'cable_run_ft','Cable, ft')}
+      </div>
+      <button class="rdel absolute top-2.5 right-2 md:static md:ml-0.5 md:shrink-0 text-gray-300 hover:text-red-500" data-i="${i}" aria-label="Delete room"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button>
+    </div>`).join('');
+  document.querySelectorAll('.rf').forEach(inp => inp.oninput = () => {
+    const i=+inp.dataset.i, k=inp.dataset.k;
+    DRAFT.rooms[i][k] = k==='name' ? inp.value : (parseFloat(inp.value)||0);
+  });
+  document.querySelectorAll('.rdel').forEach(b => b.onclick = () => { DRAFT.rooms.splice(+b.dataset.i,1); renderReview(); });
+  const wnum = (i, w, k, label, ph, wCls) => `<label class="block ${wCls}">
+      <span class="block text-[10px] text-gray-400 uppercase tracking-wide mb-0.5 md:hidden">${label}</span>
+      <input ${k==='qty'?'type="number" min="0"':''} class="wf input !px-2 !py-1.5 text-sm text-center w-full" data-i="${i}" data-k="${k}" value="${(String(w[k]??'')).replace(/"/g,'&quot;')}" placeholder="${ph}"></label>`;
+  $('worksBody').innerHTML = DRAFT.work_items.map((w, i) => `
+    <div class="relative rounded-xl border border-gray-100 p-3 transition-colors md:flex md:items-center md:gap-3 md:py-2 md:px-2.5 md:hover:border-gray-200">
+      <input class="wf input !py-1.5 text-sm w-full mb-3 pr-10 md:mb-0 md:flex-1 md:min-w-0 md:pr-2" data-i="${i}" data-k="name" value="${(w.name||'').replace(/"/g,'&quot;')}" placeholder="Operation">
+      <div class="grid grid-cols-2 gap-2 md:flex md:gap-2 md:shrink-0">
+        ${wnum(i,w,'unit','Unit','ea','md:w-20')}${wnum(i,w,'qty','Qty','0','md:w-24')}
+      </div>
+      <button class="wdel absolute top-2.5 right-2 md:static md:ml-0.5 md:shrink-0 text-gray-300 hover:text-red-500" data-i="${i}" aria-label="Delete work item"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button>
+    </div>`).join('');
+  document.querySelectorAll('.wf').forEach(inp => inp.oninput = () => {
+    const i=+inp.dataset.i, k=inp.dataset.k;
+    DRAFT.work_items[i][k] = k==='qty' ? Math.round(parseFloat(inp.value)||0) : inp.value;
+  });
+  document.querySelectorAll('.wdel').forEach(b => b.onclick = () => { DRAFT.work_items.splice(+b.dataset.i,1); renderReview(); });
+  icons();
+}
+$('addRoom').onclick = () => { DRAFT.rooms.push({name:'',sockets:0,switches:0,lights:0,cable_run_ft:0}); renderReview(); };
+$('addWork').onclick = () => { DRAFT.work_items.push({name:'',unit:'ea',qty:1}); renderReview(); };
+
+// ── Step 4: quiz (option chips + custom answer) ───────────────────────────────
+const CHIP_OFF = 'chip px-3 py-1.5 rounded-full text-xs font-600 border bg-white text-gray-600 border-gray-200 hover:border-primary transition-colors';
+const CHIP_ON  = 'chip px-3 py-1.5 rounded-full text-xs font-600 border bg-primary text-white border-primary transition-colors';
+function renderQuestions() {
+  const box = $('questions');
+  QUIZ = QUIZ_PRELOAD ? JSON.parse(JSON.stringify(QUIZ_PRELOAD)) : {};
+  QUIZ_PRELOAD = null;
+  if (GAPS.length) {
+    $('quizTitle').textContent = 'Clarifying questions';
+    box.innerHTML = GAPS.map((g,i)=>{
+      const sel = (QUIZ[i]&&QUIZ[i].selected)||[], custom = (QUIZ[i]&&QUIZ[i].custom)||'';
+      return `
+      <div class="space-y-2">
+        <div class="text-sm font-600 text-gray-700">${i+1}. ${g.question||''}</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${(g.options||[]).map((o,oi)=>`<button type="button" class="${sel.includes(o)?CHIP_ON:CHIP_OFF}" data-qi="${i}" data-oi="${oi}">${o}</button>`).join('')}
+        </div>
+        <input class="input text-sm answer-custom" data-qi="${i}" placeholder="Your answer…" value="${custom.replace(/"/g,'&quot;')}">
+      </div>`;}).join('');
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+      const qi=+b.dataset.qi, opt=GAPS[qi].options[+b.dataset.oi];
+      QUIZ[qi] = QUIZ[qi] || {selected:[], custom:''};
+      const sel = QUIZ[qi].selected, k = sel.indexOf(opt);
+      if (k>=0) { sel.splice(k,1); b.className = CHIP_OFF; } else { sel.push(opt); b.className = CHIP_ON; }
+    });
+    document.querySelectorAll('.answer-custom').forEach(inp => inp.oninput = () => {
+      const qi=+inp.dataset.qi; QUIZ[qi] = QUIZ[qi] || {selected:[], custom:''}; QUIZ[qi].custom = inp.value;
+    });
+  } else {
+    $('quizTitle').textContent = 'AI has enough data';
+    box.innerHTML = `<p class="text-sm text-gray-500">No questions — you can build the estimate now.</p>`;
+  }
+  icons();
+}
+
+// ── Step 4 → /build → step 5 ────────────────────────────────────────────────
+$('buildBtn').onclick = async () => {
+  err('buildErr', null); busyBtn($('buildBtn'), 'Build estimate', true);
+  try {
+    const answers = GAPS.map((g,i) => {
+      const a = QUIZ[i] || {selected:[], custom:''};
+      const parts = [...(a.selected||[]), (a.custom||'').trim()].filter(Boolean);
+      return parts.length ? `- ${g.question}: ${parts.join(', ')}` : null;
+    }).filter(Boolean).join('\n');
+    const r = await fetch('/build', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ image_base64:IMG_B64, media_type:MEDIA_TYPE, pdf_base64:PDF_B64,
+        office_base64:OFFICE_B64, office_kind:OFFICE_KIND, office_name:OFFICE_NAME, text:$('desc').value.trim(),
+        previous_project: DRAFT, answers })});
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    PROJECT=d.project; DOCS=d.documents; ECON=d.economics;
+    LINES = (d.documents.commercial_proposal?.lines || []).map(l => ({name:l.name, unit:l.unit, qty:Math.round(Number(l.qty)||0), price:Math.round(Number(l.price)||0)}));
+    renderTable(); resetPrice();      // R = estimate total
+    go(5); scheduleRecompute(); loadOps();
+  } catch (e) { err('buildErr', e.message); }
+  finally { busyBtn($('buildBtn'), 'Build estimate', false); }
+};
+
+// Run stats (AgentOps): what this estimate cost — LLM calls, tokens, ~$ and
+// guardrail events, aggregated from the agents' per-process budgets (GET /ops).
+async function loadOps() {
+  try {
+    const r = await fetch('/ops'); if (!r.ok) return;
+    const t = (await r.json()).totals || {};
+    const cost = t.approx_cost_usd != null ? ` · ~$${t.approx_cost_usd.toFixed(2)}` : '';
+    $('opsLine').textContent = `Run stats: ${t.llm_calls||0} LLM calls · ` +
+      `${(t.total_tokens||0).toLocaleString('en-US')} tokens${cost} · ` +
+      `${t.guardrail_events||0} guardrail events`;
+  } catch (e) { /* observability is best-effort — never block the estimate */ }
+}
+
+// ── Step 5a: estimate table (editable) ──────────────────────────────────────
+function tableTotal() { return LINES.reduce((s,l)=> s + lineSum(l), 0); }
+function renderTable() {
+  $('lineCount').textContent = LINES.length ? LINES.length+' items' : '';
+  const inp = 'cell w-full text-sm bg-white border border-gray-200 rounded-md px-2 py-1.5 outline-none focus:ring-1 focus:ring-primary/40 focus:border-primary';
+  $('rows').innerHTML = LINES.map((l,i) => {
+    const sum = lineSum(l);
+    return `<div data-row="${i}" class="group relative px-3 sm:px-4 py-3 hover:bg-gray-50/40 md:flex md:items-center md:gap-2.5 md:py-2">
+      <div class="flex items-center gap-2 mb-2 md:mb-0 md:flex-1 md:min-w-0">
+        <span class="text-xs text-gray-400 w-4 flex-shrink-0 tabular-nums">${i+1}</span>
+        <input class="${inp} flex-1 min-w-0 font-500 text-gray-800 pr-9 md:pr-2" data-i="${i}" data-k="name" value="${(l.name||'').replace(/"/g,'&quot;')}" placeholder="Description">
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-6 md:pl-0 md:flex md:gap-2 md:shrink-0">
+        <label class="block md:w-16"><span class="block text-[10px] text-gray-400 uppercase tracking-wide md:hidden">Unit</span>
+          <input class="${inp} text-center" data-i="${i}" data-k="unit" value="${(l.unit||'').replace(/"/g,'&quot;')}"></label>
+        <label class="block md:w-20"><span class="block text-[10px] text-gray-400 uppercase tracking-wide md:hidden">Qty</span>
+          <input type="number" min="0" step="1" class="${inp} text-right tabular-nums" data-i="${i}" data-k="qty" value="${l.qty}"></label>
+        <label class="block md:w-24"><span class="block text-[10px] text-gray-400 uppercase tracking-wide md:hidden">Price, $</span>
+          <input type="number" min="0" step="1" class="${inp} text-right tabular-nums" data-i="${i}" data-k="price" value="${l.price}"></label>
+        <div class="flex flex-col justify-end md:w-24 md:justify-center"><span class="block text-[10px] text-gray-400 uppercase tracking-wide md:hidden">Amount</span>
+          <div class="amt text-sm font-700 text-gray-900 tabular-nums text-right py-1.5 md:py-0 md:pr-1">${sum>0?money(sum):'—'}</div></div>
+      </div>
+      <button class="del absolute top-3 right-2 sm:right-3 md:static md:top-auto md:right-auto flex-shrink-0 p-1.5 rounded hover:bg-red-50 text-gray-300 hover:text-red-500 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity" data-i="${i}" aria-label="Delete line"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button>
+    </div>`;
+  }).join('');
+  $('subtotal').textContent = money(tableTotal());
+  $('grandtotal').textContent = money(tableTotal());
+  document.querySelectorAll('.cell').forEach(el => el.oninput = () => {
+    const k=el.dataset.k, i=+el.dataset.i;
+    LINES[i][k] = (k==='qty'||k==='price') ? Math.round(parseFloat(el.value)||0) : el.value;
+    const sum=lineSum(LINES[i]);
+    const amt = el.closest('[data-row]').querySelector('.amt');
+    if (amt) amt.textContent = sum>0?money(sum):'—';
+    $('subtotal').textContent = money(tableTotal());
+    $('grandtotal').textContent = money(tableTotal());
+  });
+  document.querySelectorAll('.del').forEach(b => b.onclick = () => { LINES.splice(+b.dataset.i,1); renderTable(); });
+  icons();
+}
+$('addRow').onclick = () => { LINES.push({name:'', unit:'ea', qty:1, price:0}); renderTable(); };
+
+// ── Step 5b: sandbox (two pay models) ─────────────────────────────────────
+let MODE = 'shares';
+const MODEBTN_ON = 'modebtn px-3 py-1.5 rounded-md text-xs font-700 bg-primary text-white shadow-sm';
+const MODEBTN_OFF = 'modebtn px-3 py-1.5 rounded-md text-xs font-700 text-gray-500 hover:text-primary';
+function setMode(m) {
+  MODE = m;
+  $('panel_shares').classList.toggle('hidden', m !== 'shares');
+  $('panel_hourly').classList.toggle('hidden', m !== 'hourly');
+  $('mode_shares').className = m === 'shares' ? MODEBTN_ON : MODEBTN_OFF;
+  $('mode_hourly').className = m === 'hourly' ? MODEBTN_ON : MODEBTN_OFF;
+  sbLabels(); scheduleRecompute();
+}
+$('mode_shares').onclick = () => setMode('shares');
+$('mode_hourly').onclick = () => setMode('hourly');
+
+function setPrice(v) {
+  v = Math.max(0, Math.round(v));
+  $('sb_price').value = v;
+  const rng = $('sb_price_range'); rng.max = Math.max(20000, v*2); rng.value = v;
+  sbLabels(); scheduleRecompute();
+}
+function resetPrice() { setPrice(tableTotal()); }
+$('sb_reset').onclick = resetPrice;
+$('sb_price').oninput = () => { const v=parseFloat($('sb_price').value)||0; $('sb_price_range').value=v; sbLabels(); scheduleRecompute(); };
+$('sb_price_range').oninput = () => { $('sb_price').value=$('sb_price_range').value; sbLabels(); scheduleRecompute(); };
+['sb_installer','sb_foreman','sb_overhead','sb_sub','sb_crew','sb_margin',
+ 'hb_installers','hb_foremen','hb_irate','hb_frate','hb_hours','hb_days'].forEach(id =>
+  $(id).addEventListener('input', () => { sbLabels(); scheduleRecompute(); }));
+document.querySelectorAll('.ratepreset').forEach(b => b.onclick = () => {
+  $('hb_irate').value = b.dataset.i; $('hb_frate').value = b.dataset.f;
+  sbLabels(); scheduleRecompute();
+});
+
+function sbLabels() {
+  const R = parseFloat($('sb_price').value)||0;
+  const ov=+$('sb_overhead').value, sub=parseFloat($('sb_sub').value)||0;
+  $('sb_overhead_v').textContent = ov + '% · ' + money(R*ov/100);
+  $('sb_sub_v').textContent = (R ? (Math.round(sub/R*1000)/10) : 0) + '%';
+  $('sb_margin_v').textContent = $('sb_margin').value + '%';
+  if (MODE === 'shares') {
+    const inst=+$('sb_installer').value, fore=+$('sb_foreman').value;
+    $('sb_installer_v').textContent = inst + '% · ' + money(R*inst/100);
+    $('sb_foreman_v').textContent  = fore + '% · ' + money(R*fore/100);
+    $('sb_crew_v').textContent = $('sb_crew').value;
+  } else {
+    const N=+$('hb_installers').value||0, M=+$('hb_foremen').value||0,
+          ir=parseFloat($('hb_irate').value)||0, fr=parseFloat($('hb_frate').value)||0,
+          h=parseFloat($('hb_hours').value)||0, d=parseFloat($('hb_days').value)||0;
+    const daily=(N*ir + M*fr)*h;
+    $('hb_daily').textContent = 'Crew per day: ' + money(daily) + ' · for ' + d + ' days: ' + money(daily*d);
+  }
+}
+function sandbox() {
+  const R = parseFloat($('sb_price').value)||0;
+  const base = { work_revenue: R, mode: MODE,
+    min_margin: +$('sb_margin').value,
+    overhead_pct: (+$('sb_overhead').value)/100,
+    subcontractor_cost: parseFloat($('sb_sub').value)||0 };
+  if (MODE === 'shares') {
+    return { ...base,
+      installer_share: (+$('sb_installer').value)/100,
+      foreman_share: (+$('sb_foreman').value)/100,
+      crew: +$('sb_crew').value };
+  }
+  return { ...base,
+    installers: +$('hb_installers').value||0,
+    foremen: +$('hb_foremen').value||0,
+    installer_rate: parseFloat($('hb_irate').value)||0,
+    foreman_rate: parseFloat($('hb_frate').value)||0,
+    hours_per_day: parseFloat($('hb_hours').value)||0,
+    days: parseFloat($('hb_days').value)||0 };
+}
+function scheduleRecompute() {
+  if (!PROJECT) return;
+  if (sbTimer) clearTimeout(sbTimer);
+  sbTimer = setTimeout(async () => {
+    try {
+      const r = await fetch('/recompute', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ project: PROJECT, sandbox: sandbox() })});
+      renderEconomics(await r.json());
+    } catch { /* keep last */ }
+  }, 200);
+}
+function renderEconomics(e) {
+  ECON = e;
+  const go_ = e.recommendation === 'GO';
+  const ok = e.margin_percent >= e.min_margin_percent;
+  const cell = (label, val) => `<div class="bg-gray-50 rounded-lg p-2.5"><div class="text-xs text-gray-400">${label}</div><div class="font-700 tabular-nums">${val}</div></div>`;
+  const flag = `<div class="flex items-center gap-2 rounded-xl border px-3 py-2 ${go_?'bg-green-50 text-green-700 border-green-200':'bg-red-50 text-red-600 border-red-200'}">
+      <i data-lucide="${go_?'shield-check':'alert-triangle'}" style="width:18px;height:18px" class="flex-shrink-0"></i>
+      <div class="font-800 text-base">${go_?'GO':'NO-GO'}</div></div>`;
+  const marginBox = `<div class="bg-gray-50 rounded-lg p-3 flex items-baseline justify-between">
+      <span class="text-sm text-gray-500">Gross margin</span>
+      <span class="text-lg font-800 tabular-nums ${ok?'text-green-700':'text-red-600'}">${money(e.gross_profit)} · ${e.margin_percent}%</span></div>`;
+  let daysBanner = '', grid;
+  if (e.mode === 'hourly') {
+    const fit = e.days <= e.max_days_for_margin;
+    daysBanner = `<div class="rounded-lg border px-3 py-2 text-sm ${fit?'bg-green-50 text-green-700 border-green-200':'bg-amber-50 text-amber-700 border-amber-200'}">
+      <b>Timeline:</b> finish within <b>≤ ${e.max_days_for_margin} days</b>, to keep margin ≥ ${Math.round(e.min_margin_percent)}%. Planned: ${e.days} days.</div>`;
+    const laborPct = Math.round(((e.installer_share_pct||0)+(e.foreman_share_pct||0))*10)/10;
+    grid = cell('Revenue (R)', money(e.work_revenue)) + cell('Gross profit', money(e.gross_profit))
+      + cell('Total labor', money(e.labor_cost)+' · '+laborPct+'%') + cell('Crew per day', money(e.daily_crew_cost))
+      + cell('Overhead', money(e.overhead)+' · '+e.overhead_pct+'%') + cell('Subcontractor', money(e.subcontractor_cost)+' · '+e.subcontractor_pct+'%')
+      + cell('Total costs', money(e.total_cost)) + cell('Pay per installer', money(e.per_installer));
+  } else {
+    grid = cell('Revenue (R)', money(e.work_revenue)) + cell('Gross profit', money(e.gross_profit))
+      + cell('Crew payroll', money(e.installer_cost)+' · '+e.installer_share_pct+'%') + cell('Foreman payroll', money(e.foreman_cost)+' · '+e.foreman_share_pct+'%')
+      + cell('Overhead', money(e.overhead)+' · '+e.overhead_pct+'%') + cell('Subcontractor', money(e.subcontractor_cost)+' · '+e.subcontractor_pct+'%')
+      + cell('Total costs', money(e.total_cost)) + cell('Pay per installer', money(e.per_installer));
+  }
+  $('econOut').innerHTML = flag + marginBox + daysBanner
+    + `<div class="grid grid-cols-2 gap-2 text-sm">${grid}</div>`;
+  icons();
+}
+
+// ── Step 6: documents (English / US format, full requisites) ─────────────────
+// Company details — placeholder US electrical contractor (Texas). Replace with real values.
+const COMPANY = {
+  legal:'Chance Electro LLC', dba:'Chance Electro',
+  addr1:'4718 Industry Terrace, Suite 120', csz:'Austin, TX 78744',
+  phone:'(512) 555-0187', email:'billing@chanceelectro.com', web:'www.chanceelectro.com',
+  lic:'TECL 38217', master:'Master Electrician Lic. #296104', ein:'88-2043715', state:'Texas',
+  county:'Travis County', remitTo:'Chance Electro LLC', remitAddr:'PO Box 14027, Austin, TX 78761',
+  bank:'Frost Bank', achRouting:'114000000', achAccount:'1500042789', payUrl:'pay.chanceelectro.com',
+  validDays:30, terms:'Net 30', lateFee:'Past-due balances accrue 1.5% per month',
+  warranty:'1 year workmanship', taxNote:'Sales tax not applied (TX residential labor exemption).',
+};
+function docDate() { return new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'}); }
+function dueDate(days) { const d=new Date(); d.setDate(d.getDate()+days); return d.toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'}); }
+function docLines(withPrice) {
+  const head = withPrice
+    ? `<tr class="border-b border-gray-300 text-xs text-gray-500"><th class="text-left py-1.5">Description</th><th class="py-1.5 w-14">Unit</th><th class="py-1.5 w-16 text-right">Qty</th><th class="py-1.5 w-24 text-right">Unit Price</th><th class="py-1.5 w-28 text-right">Amount</th></tr>`
+    : `<tr class="border-b border-gray-300 text-xs text-gray-500"><th class="text-left py-1.5">Description</th><th class="py-1.5 w-14">Unit</th><th class="py-1.5 w-16 text-right">Qty</th></tr>`;
+  const body = LINES.map(l => {
+    const sum=lineSum(l);
+    return withPrice
+      ? `<tr class="border-b border-gray-100"><td class="py-1.5">${l.name}</td><td class="py-1.5 text-center text-gray-500">${l.unit}</td><td class="py-1.5 text-right tabular-nums">${l.qty}</td><td class="py-1.5 text-right tabular-nums">${money(l.price)}</td><td class="py-1.5 text-right tabular-nums">${money(sum)}</td></tr>`
+      : `<tr class="border-b border-gray-100"><td class="py-1.5">${l.name}</td><td class="py-1.5 text-center text-gray-500">${l.unit}</td><td class="py-1.5 text-right tabular-nums">${l.qty}</td></tr>`;
+  }).join('');
+  return `<div class="overflow-x-auto"><table class="w-full text-sm min-w-[420px]"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+function totalsBlock(label) {
+  const t = money(tableTotal());
+  return `<div class="flex justify-end mt-3"><table class="text-sm">
+    <tr><td class="pr-6 text-gray-500 text-right">Subtotal</td><td class="text-right tabular-nums w-28">${t}</td></tr>
+    <tr><td class="pr-6 text-gray-500 text-right">Sales tax</td><td class="text-right tabular-nums">$0</td></tr>
+    <tr class="font-800 text-primary"><td class="pr-6 pt-1 text-right border-t border-gray-300">${label}</td><td class="text-right pt-1 tabular-nums border-t border-gray-300">${t}</td></tr>
+  </table></div>`;
+}
+function letterhead() {
+  return `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1.5 border-b border-gray-300 pb-3 mb-4">
+    <div><div class="text-lg sm:text-xl font-800 text-gray-900">${COMPANY.legal}</div>
+      <div class="text-xs text-gray-500 leading-relaxed">${COMPANY.addr1} · ${COMPANY.csz}<br>${COMPANY.phone} · ${COMPANY.email} · ${COMPANY.web}</div></div>
+    <div class="text-left sm:text-right text-xs text-gray-500 leading-relaxed">Lic. ${COMPANY.lic}<br>${COMPANY.master}<br>EIN ${COMPANY.ein}</div>
+  </div>`;
+}
+function docCtx() {
+  const client = $('clientName').value.trim() || 'Client';
+  const caddr = $('clientAddress').value.trim() || '—';
+  const job = $('projectName').value.trim() || 'Electrical project';
+  const jaddr = $('jobAddress').value.trim() || caddr;
+  return { client, caddr, job, jaddr, total: money(tableTotal()), date: docDate() };
+}
+const section = (h, body) => `<p class="font-700 text-sm mt-3 mb-0.5">${h}</p><p class="text-sm text-gray-600 mb-1 leading-relaxed">${body}</p>`;
+function renderDoc(type) {
+  const c = docCtx(); let html = '';
+  if (type === 'proposal') {
+    html = letterhead()
+      + `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4"><div><div class="text-lg font-800">PROPOSAL</div><div class="text-xs text-gray-500">No. ${PROP_NUM}</div></div>`
+      + `<div class="text-right text-xs text-gray-500">Date: ${c.date}<br>Valid until: ${dueDate(COMPANY.validDays)}</div></div>`
+      + `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm mb-4">`
+      + `<div><div class="text-xs font-700 text-gray-400 uppercase tracking-wider">Prepared for</div><div class="font-600">${c.client}</div><div class="text-gray-500 text-xs">${c.caddr}</div></div>`
+      + `<div><div class="text-xs font-700 text-gray-400 uppercase tracking-wider">Job site</div><div class="font-600">${c.job}</div><div class="text-gray-500 text-xs">${c.jaddr}</div></div></div>`
+      + `<div class="text-xs font-700 text-gray-400 uppercase tracking-wider mb-1">Scope of work</div>`
+      + `<p class="text-sm text-gray-600 mb-3 leading-relaxed">Electrical installation as itemized below, performed to the National Electrical Code (NEC) and applicable local codes. Materials supplied by the Client unless noted.</p>`
+      + docLines(true) + totalsBlock('Total')
+      + `<div class="mt-4 text-xs text-gray-500 leading-relaxed">`
+      + `<p class="font-700 text-gray-600 mb-1">Inclusions &amp; exclusions</p>`
+      + `<p>Includes: labor, layout, installation, testing. Excludes: permits &amp; fees, wall patching &amp; paint, and materials (Client-supplied). ${COMPANY.taxNote}</p>`
+      + `<p class="mt-2"><b>Payment:</b> 50% deposit upon acceptance; balance due on completion. Terms ${COMPANY.terms}. This proposal is valid ${COMPANY.validDays} days.</p>`
+      + `<p class="mt-1"><b>Warranty:</b> ${COMPANY.warranty}. Contractor is licensed (${COMPANY.lic}) and fully insured (general liability + workers' compensation).</p></div>`
+      + `<div class="flex flex-col sm:flex-row sm:justify-between gap-6 mt-8 text-sm"><div>Accepted by (Client):<br><br>_______________________<br>${c.client} · Date: __________</div>`
+      + `<div>For ${COMPANY.legal}:<br><br>_______________________<br>Authorized signature · Date: __________</div></div>`;
+  } else if (type === 'contract') {
+    const half = money(tableTotal()/2);
+    html = letterhead()
+      + `<h3 class="text-lg font-800 text-center mb-0.5">ELECTRICAL SERVICES AGREEMENT</h3>`
+      + `<p class="text-xs text-gray-500 text-center mb-4">Agreement No. ${PROP_NUM} · ${c.date}</p>`
+      + `<p class="mb-2 text-sm leading-relaxed">This Electrical Services Agreement ("Agreement") is made as of <b>${c.date}</b> between <b>${COMPANY.legal}</b>, ${COMPANY.addr1}, ${COMPANY.csz}, ${COMPANY.state} electrical contractor license ${COMPANY.lic} ("Contractor"), and <b>${c.client}</b>, ${c.caddr} ("Client"), for work at <b>${c.jaddr}</b>.</p>`
+      + section('1. Scope of Work', 'Contractor shall furnish labor, supervision and equipment to perform the electrical work itemized below, in accordance with the NEC and applicable local codes. Materials are supplied by the Client unless otherwise stated.')
+      + docLines(true)
+      + section('2. Contract Price', `The total price for the Work is <b>${c.total}</b> (USD). ${COMPANY.taxNote} Any tax lawfully due is added to the final invoice.`)
+      + section('3. Payment Schedule', `Deposit of 50% (${half}) due upon signing; balance of 50% due upon substantial completion. Invoices are ${COMPANY.terms}. ${COMPANY.lateFee}.`)
+      + section('4. Schedule', 'Work shall commence on a mutually agreed start date and be substantially completed within the agreed number of working days, subject to written change orders and conditions beyond Contractor\'s reasonable control.')
+      + section('5. Change Orders', 'Any change to the scope, price or schedule must be authorized in writing and priced before the additional work proceeds.')
+      + section('6. Warranty', `Contractor warrants its workmanship for ${COMPANY.warranty} from substantial completion. The warranty excludes Client-supplied materials, misuse, alterations by others, normal wear, and power surges.`)
+      + section('7. License &amp; Insurance', `Contractor is licensed (${COMPANY.lic}; ${COMPANY.master}) and carries general liability and workers' compensation insurance.`)
+      + section('8. Indemnification', 'Each party shall indemnify the other against claims arising from its own negligence or willful misconduct. Contractor\'s aggregate liability shall not exceed the Contract Price.')
+      + section('9. Governing Law', `This Agreement is governed by the laws of the State of ${COMPANY.state}. Disputes shall be resolved in the courts of ${COMPANY.county}, ${COMPANY.state}.`)
+      + `<div class="border border-gray-300 rounded p-3 my-3 text-xs text-gray-600 leading-relaxed"><b>NOTICE OF RIGHT TO CANCEL.</b> You, the Client, may cancel this transaction, without penalty or obligation, within THREE (3) BUSINESS DAYS from the date above. To cancel, deliver written notice to Contractor at the address above before midnight of the third business day.</div>`
+      + `<div class="flex flex-col sm:flex-row sm:justify-between gap-6 mt-8 text-sm"><div>CONTRACTOR<br>${COMPANY.legal}<br><br>_______________________<br>Authorized signature · Date: __________</div>`
+      + `<div>CLIENT<br>${c.client}<br><br>_______________________<br>Signature · Date: __________</div></div>`;
+  } else {
+    html = letterhead()
+      + `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">`
+      + `<div class="text-sm"><div class="text-xs font-700 text-gray-400 uppercase tracking-wider">Bill to</div><div class="font-600">${c.client}</div><div class="text-gray-500 text-xs">${c.caddr}</div>`
+      + `<div class="text-xs font-700 text-gray-400 uppercase tracking-wider mt-2">Job site</div><div class="text-gray-500 text-xs">${c.jaddr}</div></div>`
+      + `<div class="text-right"><div class="text-xl font-800">INVOICE</div><table class="text-xs text-gray-500 ml-auto mt-1">`
+      + `<tr><td class="pr-2 text-right">Invoice #</td><td class="font-600 text-gray-700 text-left">${INV_NUM}</td></tr>`
+      + `<tr><td class="pr-2 text-right">Date</td><td class="text-left">${c.date}</td></tr>`
+      + `<tr><td class="pr-2 text-right">Due date</td><td class="text-left">${dueDate(30)}</td></tr>`
+      + `<tr><td class="pr-2 text-right">Terms</td><td class="text-left">${COMPANY.terms}</td></tr></table></div></div>`
+      + docLines(true) + totalsBlock('Total Due')
+      + `<div class="mt-5 border-t border-gray-200 pt-3 text-xs text-gray-500 leading-relaxed">`
+      + `<p class="font-700 text-gray-600 mb-1">Remit payment to</p>`
+      + `<p>Check payable to <b>${COMPANY.remitTo}</b> · ${COMPANY.remitAddr}<br>ACH: ${COMPANY.bank}, routing ${COMPANY.achRouting}, account ${COMPANY.achAccount}<br>Online: ${COMPANY.payUrl}</p>`
+      + `<p class="mt-2">Terms ${COMPANY.terms}. ${COMPANY.lateFee}. ${COMPANY.taxNote}</p></div>`;
+  }
+  $('doc-print').innerHTML = html; icons();
+}
+const DOCBTN_OFF = 'docbtn px-4 py-2 rounded-lg border border-gray-200 text-sm font-600 text-gray-600 hover:border-primary hover:text-primary transition-colors';
+const DOCBTN_ON  = 'docbtn px-4 py-2 rounded-lg border border-primary bg-primary text-white text-sm font-600 transition-colors';
+function selectDoc(type) {
+  document.querySelectorAll('.docbtn').forEach(b => b.className = b.dataset.doc===type ? DOCBTN_ON : DOCBTN_OFF);
+  renderDoc(type);
+}
+document.querySelectorAll('.docbtn').forEach(b => b.onclick = () => selectDoc(b.dataset.doc));
+
+function finalize() {
+  const seq = String(Date.now()).slice(-6);
+  INV_NUM = 'INV-' + seq; PROP_NUM = 'P-' + seq;
+  go(6); selectDoc('proposal');
+}
+
+// ── Ready-made projects (no Claude / tokens) ──────────────────────────────────
+async function loadDemos() {
+  try { const r = await fetch('/demos'); DEMOS = (await r.json()).demos || []; }
+  catch { DEMOS = []; }
+  const box = $('demoCards');
+  if (!DEMOS.length) { box.innerHTML = '<p class="text-xs text-gray-400">No saved projects — fill in the fields and click "Next".</p>'; return; }
+  box.innerHTML = DEMOS.map((d,i) => {
+    const total = (d.lines||[]).reduce((s,l)=> s + Math.round((+l.qty||0)*(+l.price||0)), 0);
+    return `<button class="demoCard text-left p-3 rounded-lg border border-gray-200 hover:border-primary hover:bg-primary-50/40 transition-colors" data-i="${i}">
+      <div class="text-sm font-700 text-gray-800 truncate">${(d.client||'—').replace(/</g,'&lt;')}</div>
+      <div class="text-xs text-gray-500 truncate">${(d.project||'').replace(/</g,'&lt;')}</div>
+      <div class="text-xs font-700 text-primary mt-1">${money(total)} · ${(d.lines||[]).length} items</div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('.demoCard').forEach(b => b.onclick = () => loadDemo(DEMOS[+b.dataset.i]));
+}
+// Reconstruct a readable "Project input" text from the saved draft (fallback for
+// older demos that were saved without the original description).
+function draftToDesc(d) {
+  d = d || {}; const parts = [];
+  (d.rooms||[]).forEach(r => {
+    const bits = [];
+    if (r.sockets)      bits.push(r.sockets + ' receptacles');
+    if (r.switches)     bits.push(r.switches + ' switches');
+    if (r.lights)       bits.push(r.lights + ' lights');
+    if (r.cable_run_ft) bits.push(r.cable_run_ft + ' ft cable');
+    parts.push((r.name || 'Room') + ': ' + (bits.join(', ') || '—'));
+  });
+  if (d.panel) parts.push('Panel: ' + d.panel);
+  (d.work_items||[]).forEach(w => parts.push('• ' + w.name + (w.qty ? ` — ${w.qty} ${w.unit||''}`.trimEnd() : '')));
+  return parts.join('\n');
+}
+function loadDemo(demo) {
+  $('clientName').value = demo.client || '';
+  $('clientAddress').value = demo.clientAddress || '';
+  $('projectName').value = demo.project || '';
+  $('jobAddress').value = demo.jobAddress || '';
+  DRAFT = JSON.parse(JSON.stringify(demo.draft || {rooms:[],work_items:[],panel:'',gaps:[],ready:true}));
+  PROJECT = DRAFT; GAPS = demo.gaps || []; QUIZ = {}; QUIZ_PRELOAD = demo.quiz || null; DOCS = null; ECON = null;
+  $('desc').value = demo.desc || draftToDesc(DRAFT); refreshAnalyze();
+  LINES = (demo.lines||[]).map(l => ({name:l.name, unit:l.unit, qty:Math.round(+l.qty||0), price:Math.round(+l.price||0)}));
+  [1,2,3,4,5].forEach(n => reached.add(n)); reached.delete(6);
+  renderReview(); renderQuestions(); renderTable(); resetPrice();
+  go(1); scheduleRecompute();
+}
+// Blank slate for a brand-new client (clears fields + wizard state, stays on step 1).
+function newProject() {
+  ['clientName','clientAddress','projectName','jobAddress','desc'].forEach(id => $(id).value = '');
+  DRAFT=null; PROJECT=null; LINES=[]; GAPS=[]; QUIZ={}; QUIZ_PRELOAD=null; DOCS=null; ECON=null;
+  IMG_B64=null; MEDIA_TYPE=null; PDF_B64=null; OFFICE_B64=null; OFFICE_KIND=null; OFFICE_NAME=null;
+  if ($('fileList')) $('fileList').innerHTML = '';
+  reached.clear(); reached.add(1);
+  refreshAnalyze(); go(1); $('clientName').focus();
+}
+$('newClientBtn').onclick = newProject;
+async function saveProject(btn, label) {
+  if (!LINES.length) return;
+  busyBtn(btn, label, true);
+  try {
+    await fetch('/demos', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ client:$('clientName').value.trim(), clientAddress:$('clientAddress').value.trim(),
+        project:$('projectName').value.trim(), jobAddress:$('jobAddress').value.trim(),
+        draft: PROJECT || DRAFT, lines: LINES, desc: $('desc').value.trim(), gaps: GAPS, quiz: QUIZ })});
+    await loadDemos();
+    btn.querySelector('span').textContent = 'Saved ✓';
+    setTimeout(() => { btn.disabled=false; btn.querySelector('span').textContent = label; }, 1600);
+  } catch (e) { busyBtn(btn, label, false); }
+}
+$('saveDemoBtn').onclick = () => saveProject($('saveDemoBtn'), 'Save as template');
+$('saveDocBtn').onclick  = () => saveProject($('saveDocBtn'),  'Save project');
+
+// ── init ────────────────────────────────────────────────────────────────────
+setTab('voice'); setMode('shares'); refreshAnalyze(); loadDemos(); go(1);
+</script>
+
+<!-- Footer -->
+<footer class="no-print border-t border-gray-100 bg-white mt-8">
+  <div class="max-w-4xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+    <span>&copy; 2026 Team247 &middot; Built by Artem Borisov</span>
+    <a href="https://team247.online/" target="_blank" rel="noopener" class="text-primary hover:text-primary-600 font-600 transition-colors">team247.online &rarr;</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "_comment": "NEC-aligned reference: what a circuit FEEDS -> required cable cross-section -> the exact price-list cable-laying operation (and thus the exact install price). Used by the 'electrical-estimating' Agent Skill so the estimate picks the RIGHT cable by load instead of a default, which changes both the material spec AND the labour price per linear foot. Single-phase = 3-core (L,N,PE) 230 V; three-phase = 5-core 400 V. Default concealed (in conduit); surface alternative (open/surface-mounted). Ampacity per NEC 310.16 (copper); branch-circuit loads per NEC Art. 210/220. This is an estimating heuristic, NOT a stamped design calculation.",
+  "standard": "NEC (NFPA 70) aligned; metric cross-sections (mm²) matched to the Chance Electro price-list nomenclature",
+  "default_install": "concealed (in conduit)",
+  "categories": [
+    {
+      "category": "lighting",
+      "feeds": "General & LED lighting: luminaires, downlights, chandeliers, LED strip",
+      "examples": ["LED lighting", "recessed downlights", "chandeliers", "LED strip"],
+      "breaker_a": 16, "awg": "14 AWG", "cross_section_mm2": 1.5,
+      "operation": "Cable run in flexible conduit, 14 AWG (3×1.5mm²)",
+      "operation_surface": "Surface cable run, 14 AWG (3×1.5mm²)",
+      "rationale": "Lighting is a light load; NEC 15 A lighting branch ≈ 14 AWG ≈ 1.5 mm²."
+    },
+    {
+      "category": "receptacles_general",
+      "feeds": "General-purpose receptacles in living areas (living room, bedroom, hallway)",
+      "examples": ["receptacles", "room receptacle circuit"],
+      "breaker_a": 16, "awg": "12 AWG", "cross_section_mm2": 2.5,
+      "operation": "Cable run in flexible conduit, 12 AWG (3×2.5mm²)",
+      "operation_surface": "Surface cable run, 12 AWG (3×2.5mm²)",
+      "rationale": "General receptacles; NEC 20 A receptacle branch ≈ 12 AWG ≈ 2.5 mm²."
+    },
+    {
+      "category": "kitchen_appliances",
+      "feeds": "Kitchen small-appliance receptacle group: fridge, microwave, kettle, countertop receptacles",
+      "examples": ["kitchen receptacles", "refrigerator", "microwave", "kitchen small-appliance circuit"],
+      "breaker_a": 16, "awg": "12 AWG", "cross_section_mm2": 2.5,
+      "operation": "Cable run in flexible conduit, 12 AWG (3×2.5mm²)",
+      "operation_surface": "Surface cable run, 12 AWG (3×2.5mm²)",
+      "rationale": "Kitchen small-appliance circuits carry higher continuous load than living-area sockets; NEC requires 20 A small-appliance branches ≈ 2.5 mm². Split across ≥2 circuits for a real kitchen."
+    },
+    {
+      "category": "wet_appliance_dedicated",
+      "feeds": "Dedicated line for a washing machine or dishwasher",
+      "examples": ["washing machine", "dishwasher"],
+      "breaker_a": 16, "awg": "12 AWG", "cross_section_mm2": 2.5,
+      "operation": "Cable run in flexible conduit, 12 AWG (3×2.5mm²)",
+      "operation_surface": "Surface cable run, 12 AWG (3×2.5mm²)",
+      "rationale": "Wet appliances get their own 16 A dedicated circuit for GFCI protection; 2.5 mm² is standard."
+    },
+    {
+      "category": "heavy_single_phase",
+      "feeds": "Single-phase heavy appliance: electric oven/cooktop, water heater/boiler, tankless heater, split AC",
+      "examples": ["electric oven", "cooktop", "storage water heater (boiler)", "water heater", "air conditioner"],
+      "breaker_a": 25, "awg": "10 AWG", "cross_section_mm2": 4,
+      "operation": "Cable run in flexible conduit, 10 AWG (3×4mm²)",
+      "operation_surface": "Surface cable run, 10 AWG (3×4mm²)",
+      "rationale": "Continuous ~5–6 kW single-phase loads need ~25–32 A; NEC 30 A ≈ 10 AWG ≈ 4 mm². Pricier to lay than 2.5 mm²."
+    },
+    {
+      "category": "feeder_single_phase",
+      "feeds": "Single-phase feeder / large cooktop / sub-panel supply",
+      "examples": ["high-power cooktop/range", "feeder", "sub-panel feed", "single-phase service entrance"],
+      "breaker_a": 40, "awg": "6 AWG", "cross_section_mm2": 6,
+      "operation": "Cable run in flexible conduit, 8–6 AWG (3×6mm² & 3×10mm²)",
+      "operation_surface": "Surface cable run, 8–6 AWG (3×6mm² & 3×10mm²)",
+      "rationale": "40 A+ single-phase feeder; NEC 40–55 A ≈ 8–6 AWG ≈ 6–10 mm²."
+    },
+    {
+      "category": "three_phase_power",
+      "feeds": "Three-phase (400 V) machine or 380 V power receptacle",
+      "examples": ["380 V power receptacle", "three-phase machine tool", "three-phase equipment"],
+      "breaker_a": 16, "awg": "—", "cross_section_mm2": 4,
+      "operation": "5-conductor cable run in flexible conduit, 10 AWG (5×4mm²)",
+      "operation_surface": "5-conductor surface cable run, 10 AWG (5×4mm²)",
+      "rationale": "3-phase load needs a 5-core cable (3L+N+PE); 5×4 mm² for a typical 380 V machine/socket."
+    },
+    {
+      "category": "three_phase_feeder",
+      "feeds": "Three-phase service entrance / riser / main sub-panel feeder",
+      "examples": ["three-phase service entrance", "riser", "panel feeder main"],
+      "breaker_a": 63, "awg": "—", "cross_section_mm2": 16,
+      "operation": "5-conductor cable run in flexible conduit, 4 AWG (5×16mm²)",
+      "operation_surface": "5-conductor surface cable run, 4 AWG (5×16mm²)",
+      "rationale": "3-phase feeder for a flat/house entrance ≈ 5×16 mm² (scale to 5×25 / 5×35–50 for larger services)."
+    }
+  ]
+}

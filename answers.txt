@@ -1,0 +1,7 @@
+The star marks are ceiling light points. The perimeter tick marks are sockets:
+about 5 sockets per room. Each room has 1 single-gang switch by the door.
+Distribution panel: flush 12-module panel on the right wall near the entrance,
+1 GFCI/RCD 40A + 6 breakers 16A. Cable: 3×1.5 mm² (≈14 AWG) for lighting,
+3×2.5 mm² (≈12 AWG) for sockets. Walls are brick, concealed (chased) wiring. Rooms: two bedrooms (top),
+a bathroom (center), a living room (bottom-right), a kitchen (bottom-left).
+Overall 12m x 10m, ceiling height 3.0m; split the area roughly evenly across rooms.

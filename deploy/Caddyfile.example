@@ -1,0 +1,26 @@
+# Example Caddy config for the Chance Electro AI Estimator.
+# Caddy terminates TLS (automatic Let's Encrypt) and reverse-proxies to the
+# web app on 127.0.0.1:8095. The 3 agents (8001-8003) and MCP (8004) stay
+# bound to localhost and are never exposed.
+
+(security_headers) {
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+}
+
+your-domain.example {
+    import security_headers
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8095
+
+    # Optional: gate the demo behind HTTP basic auth (recommended if the live
+    # key is not spend-limited). Generate the hash with: caddy hash-password
+    # basic_auth {
+    #     demo <bcrypt-hash>
+    # }
+}

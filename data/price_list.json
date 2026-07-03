@@ -1,0 +1,562 @@
+{
+  "currency": "USD",
+  "source": "Chance Electro work price list — regional base, US-calibrated per category",
+  "calibration": {
+    "fx_rub_per_usd": 80,
+    "base_markup": 3,
+    "us_category_multipliers": {
+      "CABLE & WIRE INSTALLATION": 3,
+      "Cable Support Systems": 3,
+      "PANELS & DISTRIBUTION EQUIPMENT": 8,
+      "LIGHTING INSTALLATION": 5,
+      "RECEPTACLES & SWITCHES": 9,
+      "Wall Chasing & Core Drilling": 2,
+      "GROUNDING & LIGHTNING PROTECTION": 5,
+      "TESTING & MEASUREMENT": 5,
+      "SPECIALTY SYSTEMS": 5,
+      "ADDITIONAL WORK": 5
+    }
+  },
+  "items": [
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Cable run in flexible conduit, 14 AWG (3×1.5mm²)",
+      "unit": "ft",
+      "price": 9
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Surface cable run, 14 AWG (3×1.5mm²)",
+      "unit": "ft",
+      "price": 5
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Cable run in flexible conduit, 12 AWG (3×2.5mm²)",
+      "unit": "ft",
+      "price": 9
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Surface cable run, 12 AWG (3×2.5mm²)",
+      "unit": "ft",
+      "price": 5
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Cable run in flexible conduit, 10 AWG (3×4mm²)",
+      "unit": "ft",
+      "price": 10
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Surface cable run, 10 AWG (3×4mm²)",
+      "unit": "ft",
+      "price": 7
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Cable run in flexible conduit, 8–6 AWG (3×6mm² & 3×10mm²)",
+      "unit": "ft",
+      "price": 14
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "Surface cable run, 8–6 AWG (3×6mm² & 3×10mm²)",
+      "unit": "ft",
+      "price": 10
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 14–12 AWG (5×1.5mm² & 5×2.5mm²)",
+      "unit": "ft",
+      "price": 7
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 14–12 AWG (5×1.5mm² & 5×2.5mm²)",
+      "unit": "ft",
+      "price": 10
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 10 AWG (5×4mm²)",
+      "unit": "ft",
+      "price": 14
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 10 AWG (5×4mm²)",
+      "unit": "ft",
+      "price": 9
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 8 AWG (5×6mm²)",
+      "unit": "ft",
+      "price": 17
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 8 AWG (5×6mm²)",
+      "unit": "ft",
+      "price": 10
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 6 AWG (5×10mm²)",
+      "unit": "ft",
+      "price": 21
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 6 AWG (5×10mm²)",
+      "unit": "ft",
+      "price": 14
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 4 AWG (5×16mm²)",
+      "unit": "ft",
+      "price": 24
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 4 AWG (5×16mm²)",
+      "unit": "ft",
+      "price": 17
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 2 AWG (5×25mm²)",
+      "unit": "ft",
+      "price": 34
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 2 AWG (5×25mm²)",
+      "unit": "ft",
+      "price": 27
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor cable run in flexible conduit, 1 AWG–1/0 (5×35mm² & 5×50mm²)",
+      "unit": "ft",
+      "price": 41
+    },
+    {
+      "category": "CABLE & WIRE INSTALLATION",
+      "name": "5-conductor surface cable run, 1 AWG–1/0 (5×35mm² & 5×50mm²)",
+      "unit": "ft",
+      "price": 34
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Perforated/wire-mesh cable tray installation, 200×50mm",
+      "unit": "ft",
+      "price": 27
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Perforated/wire-mesh cable tray installation, 300×50mm",
+      "unit": "ft",
+      "price": 31
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Perforated/wire-mesh cable tray installation, 400×50mm",
+      "unit": "ft",
+      "price": 34
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Surface raceway installation, 16×16mm",
+      "unit": "ft",
+      "price": 7
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Surface raceway installation, 25×16mm",
+      "unit": "ft",
+      "price": 7
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Surface raceway installation, 60×40mm",
+      "unit": "ft",
+      "price": 10
+    },
+    {
+      "category": "Cable Support Systems",
+      "name": "Surface raceway installation, 100×60mm",
+      "unit": "ft",
+      "price": 17
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Flush-mount panel installation, concrete wall",
+      "unit": "ea",
+      "price": 3000.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Flush-mount panel installation, drywall",
+      "unit": "ea",
+      "price": 900.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Surface-mount panel installation, over 96 modules",
+      "unit": "ea",
+      "price": 1500.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Surface-mount panel installation, up to 96 modules",
+      "unit": "ea",
+      "price": 900.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Surface-mount panel installation, up to 36 modules",
+      "unit": "ea",
+      "price": 600.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Pre-assembled main service switchboard installation (0.4 kV)",
+      "unit": "ea",
+      "price": 3000.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "1-pole circuit breaker installation",
+      "unit": "ea",
+      "price": 150.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "3-pole circuit breaker installation",
+      "unit": "ea",
+      "price": 300.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "2-pole GFCI/RCD installation",
+      "unit": "ea",
+      "price": 300.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "4-pole GFCI/RCD installation",
+      "unit": "ea",
+      "price": 450.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Electric meter (kWh) installation",
+      "unit": "ea",
+      "price": 450.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "Junction box installation",
+      "unit": "ea",
+      "price": 240.0
+    },
+    {
+      "category": "PANELS & DISTRIBUTION EQUIPMENT",
+      "name": "DIN rail installation",
+      "unit": "ft",
+      "price": 18
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Surface-mount light fixture installation",
+      "unit": "ea",
+      "price": 187.5
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Recessed light fixture installation",
+      "unit": "ea",
+      "price": 225.0
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Chandelier installation",
+      "unit": "ea",
+      "price": 281.25
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "LED strip installation",
+      "unit": "ft",
+      "price": 17
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Floodlight installation",
+      "unit": "ea",
+      "price": 187.5
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Exterior light fixture installation",
+      "unit": "ea",
+      "price": 281.25
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Emergency light fixture installation",
+      "unit": "ea",
+      "price": 187.5
+    },
+    {
+      "category": "LIGHTING INSTALLATION",
+      "name": "Light fixture hook-up",
+      "unit": "ea",
+      "price": 93.75
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Flush-mount receptacle installation",
+      "unit": "ea",
+      "price": 168.75
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Surface-mount receptacle installation",
+      "unit": "ea",
+      "price": 168.75
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Single-pole switch installation",
+      "unit": "ea",
+      "price": 168.75
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Double switch installation",
+      "unit": "ea",
+      "price": 202.5
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Triple switch installation",
+      "unit": "ea",
+      "price": 236.25
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Dimmer switch installation",
+      "unit": "ea",
+      "price": 270.0
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Three-phase power receptacle installation (380 V)",
+      "unit": "ea",
+      "price": 337.5
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Device box installation, hollow wall",
+      "unit": "ea",
+      "price": 50.62
+    },
+    {
+      "category": "RECEPTACLES & SWITCHES",
+      "name": "Device box installation, reinforced concrete",
+      "unit": "ea",
+      "price": 84.38
+    },
+    {
+      "category": "Wall Chasing & Core Drilling",
+      "name": "Chase cutting in reinforced-concrete walls",
+      "unit": "ft",
+      "price": 23
+    },
+    {
+      "category": "Wall Chasing & Core Drilling",
+      "name": "Core-drilling device box openings in reinforced concrete",
+      "unit": "ea",
+      "price": 75.0
+    },
+    {
+      "category": "Wall Chasing & Core Drilling",
+      "name": "Drilling cable pass-through holes through reinforced-concrete walls & partitions",
+      "unit": "ea",
+      "price": 37.5
+    },
+    {
+      "category": "Wall Chasing & Core Drilling",
+      "name": "Large-diameter core drilling in reinforced-concrete walls (starting price)",
+      "unit": "ea",
+      "price": 225.0
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Grounding electrode system (ground ring) installation",
+      "unit": "set",
+      "price": 2812.5
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Ground rod driving (vertical electrode)",
+      "unit": "ea",
+      "price": 375.0
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Exothermic weld of ground electrodes (Cadweld)",
+      "unit": "splice",
+      "price": 187.5
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Grounding busbar run",
+      "unit": "ft",
+      "price": 14
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Air terminal (lightning rod) installation",
+      "unit": "ea",
+      "price": 562.5
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Down conductor installation",
+      "unit": "ft",
+      "price": 17
+    },
+    {
+      "category": "GROUNDING & LIGHTNING PROTECTION",
+      "name": "Ground resistance testing",
+      "unit": "point",
+      "price": 281.25
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Insulation resistance testing (megohmmeter)",
+      "unit": "point",
+      "price": 93.75
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Ground resistance testing",
+      "unit": "point",
+      "price": 281.25
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "GFCI/RCD trip test",
+      "unit": "ea",
+      "price": 150.0
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Circuit continuity testing",
+      "unit": "circuit",
+      "price": 56.25
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Phase rotation (phasing) verification",
+      "unit": "point",
+      "price": 187.5
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Illuminance (lux level) measurement",
+      "unit": "point",
+      "price": 93.75
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Thermographic (infrared) inspection",
+      "unit": "point",
+      "price": 375.0
+    },
+    {
+      "category": "TESTING & MEASUREMENT",
+      "name": "Test report preparation",
+      "unit": "ea",
+      "price": 562.5
+    },
+    {
+      "category": "SPECIALTY SYSTEMS",
+      "name": "CCTV surveillance installation (per camera)",
+      "unit": "ea",
+      "price": 656.25
+    },
+    {
+      "category": "SPECIALTY SYSTEMS",
+      "name": "Intercom (door-entry) installation",
+      "unit": "ea",
+      "price": 937.5
+    },
+    {
+      "category": "SPECIALTY SYSTEMS",
+      "name": "Motion sensor installation",
+      "unit": "ea",
+      "price": 150.0
+    },
+    {
+      "category": "SPECIALTY SYSTEMS",
+      "name": "Fire alarm device installation (per point)",
+      "unit": "ea",
+      "price": 225.0
+    },
+    {
+      "category": "SPECIALTY SYSTEMS",
+      "name": "Voltage stabilizer (regulator) installation",
+      "unit": "ea",
+      "price": 468.75
+    },
+    {
+      "category": "SPECIALTY SYSTEMS",
+      "name": "UPS (battery backup) installation",
+      "unit": "ea",
+      "price": 562.5
+    },
+    {
+      "category": "ADDITIONAL WORK",
+      "name": "Existing wiring removal (demolition)",
+      "unit": "ft",
+      "price": 2
+    },
+    {
+      "category": "ADDITIONAL WORK",
+      "name": "Electrical equipment removal (demolition)",
+      "unit": "ea",
+      "price": 37.5
+    },
+    {
+      "category": "ADDITIONAL WORK",
+      "name": "Service call (site visit)",
+      "unit": "trip",
+      "price": 375.0
+    },
+    {
+      "category": "ADDITIONAL WORK",
+      "name": "Electrical system maintenance",
+      "unit": "hr",
+      "price": 281.25
+    },
+    {
+      "category": "ADDITIONAL WORK",
+      "name": "Emergency service call (after hours)",
+      "unit": "trip",
+      "price": 937.5
+    },
+    {
+      "category": "ADDITIONAL WORK",
+      "name": "Electrical consultation",
+      "unit": "hr",
+      "price": 187.5
+    }
+  ]
+}

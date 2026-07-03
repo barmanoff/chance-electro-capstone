@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+test.png
+.env
+.DS_Store
+.planning/
+rules/
+*.output
+*.bak-metric
+data/demos.json
