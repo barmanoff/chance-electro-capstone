@@ -1,0 +1,269 @@
+{
+  "_comment": "Ready-made demo projects — loaded into the UI without calling Claude (zero tokens). GET /demos returns the list; POST /demos adds a new one (the 'Save as template' button). lines: {name,unit,qty,price} — whole-dollar prices, as in the price list after rounding.",
+  "demos": [
+    {
+      "id": "coffee",
+      "client": "Coffee House \"Drip\" LLC",
+      "clientAddress": "820 Congress Ave, Austin, TX 78701",
+      "project": "Coffee House \"Drip\" — floor & bar",
+      "jobAddress": "820 Congress Ave, Austin, TX 78701",
+      "draft": {
+        "rooms": [
+          {
+            "name": "Floor",
+            "sockets": 8,
+            "switches": 3,
+            "lights": 10,
+            "cable_run_ft": 394
+          },
+          {
+            "name": "Bar",
+            "sockets": 4,
+            "switches": 2,
+            "lights": 4,
+            "cable_run_ft": 262
+          }
+        ],
+        "panel": "Surface-mount panel, up to 36 modules: 2-pole GFCI + 8×1-pole breakers",
+        "materials": [
+          {
+            "name": "NM-B cable, 3×2.5mm²",
+            "qty": 394,
+            "unit": "ft"
+          },
+          {
+            "name": "NM-B cable, 3×1.5mm²",
+            "qty": 262,
+            "unit": "ft"
+          },
+          {
+            "name": "Recessed light fixture",
+            "qty": 14,
+            "unit": "ea"
+          },
+          {
+            "name": "Flush-mount receptacle",
+            "qty": 12,
+            "unit": "ea"
+          }
+        ],
+        "work_items": [
+          {
+            "name": "Cable run in flexible conduit, 3×2.5mm² (≈12 AWG)",
+            "unit": "ft",
+            "qty": 394
+          },
+          {
+            "name": "Cable run in flexible conduit, 3×1.5mm² (≈14 AWG)",
+            "unit": "ft",
+            "qty": 262
+          },
+          {
+            "name": "Recessed light fixture installation",
+            "unit": "ea",
+            "qty": 14
+          },
+          {
+            "name": "Flush-mount receptacle installation",
+            "unit": "ea",
+            "qty": 12
+          },
+          {
+            "name": "Single-pole switch installation",
+            "unit": "ea",
+            "qty": 5
+          },
+          {
+            "name": "Surface-mount panel installation, up to 36 modules",
+            "unit": "ea",
+            "qty": 1
+          },
+          {
+            "name": "1-pole circuit breaker installation",
+            "unit": "ea",
+            "qty": 8
+          },
+          {
+            "name": "2-pole GFCI/RCD installation",
+            "unit": "ea",
+            "qty": 1
+          }
+        ],
+        "gaps": [],
+        "ready": true
+      },
+      "lines": [
+        {
+          "name": "Cable run in flexible conduit, 3×2.5mm² (≈12 AWG)",
+          "unit": "ft",
+          "qty": 394,
+          "price": 9
+        },
+        {
+          "name": "Cable run in flexible conduit, 3×1.5mm² (≈14 AWG)",
+          "unit": "ft",
+          "qty": 262,
+          "price": 9
+        },
+        {
+          "name": "Recessed light fixture installation",
+          "unit": "ea",
+          "qty": 14,
+          "price": 225
+        },
+        {
+          "name": "Flush-mount receptacle installation",
+          "unit": "ea",
+          "qty": 12,
+          "price": 169
+        },
+        {
+          "name": "Single-pole switch installation",
+          "unit": "ea",
+          "qty": 5,
+          "price": 169
+        },
+        {
+          "name": "Surface-mount panel installation, up to 36 modules",
+          "unit": "ea",
+          "qty": 1,
+          "price": 600
+        },
+        {
+          "name": "1-pole circuit breaker installation",
+          "unit": "ea",
+          "qty": 8,
+          "price": 150
+        },
+        {
+          "name": "2-pole GFCI/RCD installation",
+          "unit": "ea",
+          "qty": 1,
+          "price": 300
+        }
+      ]
+    },
+    {
+      "id": "apartment",
+      "client": "John & Mary Carter",
+      "clientAddress": "1450 Riverside Dr, Austin, TX 78741",
+      "project": "2-bedroom apartment — rough-in wiring",
+      "jobAddress": "1450 Riverside Dr, Apt 12, Austin, TX 78741",
+      "draft": {
+        "rooms": [
+          {
+            "name": "Living room",
+            "sockets": 8,
+            "switches": 2,
+            "lights": 3,
+            "cable_run_ft": 230
+          },
+          {
+            "name": "Bedroom",
+            "sockets": 5,
+            "switches": 1,
+            "lights": 1,
+            "cable_run_ft": 131
+          },
+          {
+            "name": "Kitchen",
+            "sockets": 6,
+            "switches": 2,
+            "lights": 2,
+            "cable_run_ft": 148
+          }
+        ],
+        "panel": "Surface-mount panel, up to 36 modules, 6×1-pole breakers",
+        "materials": [
+          {
+            "name": "NM-B cable, 3×2.5mm²",
+            "qty": 295,
+            "unit": "ft"
+          },
+          {
+            "name": "NM-B cable, 3×1.5mm²",
+            "qty": 361,
+            "unit": "ft"
+          },
+          {
+            "name": "Device box",
+            "qty": 24,
+            "unit": "ea"
+          }
+        ],
+        "work_items": [
+          {
+            "name": "Cable run in flexible conduit, 3×2.5mm² (≈12 AWG)",
+            "unit": "ft",
+            "qty": 295
+          },
+          {
+            "name": "Cable run in flexible conduit, 3×1.5mm² (≈14 AWG)",
+            "unit": "ft",
+            "qty": 361
+          },
+          {
+            "name": "Device box installation, hollow wall",
+            "unit": "ea",
+            "qty": 24
+          },
+          {
+            "name": "Surface-mount light fixture installation",
+            "unit": "ea",
+            "qty": 6
+          },
+          {
+            "name": "Surface-mount panel installation, up to 36 modules",
+            "unit": "ea",
+            "qty": 1
+          },
+          {
+            "name": "1-pole circuit breaker installation",
+            "unit": "ea",
+            "qty": 6
+          }
+        ],
+        "gaps": [],
+        "ready": true
+      },
+      "lines": [
+        {
+          "name": "Cable run in flexible conduit, 3×2.5mm² (≈12 AWG)",
+          "unit": "ft",
+          "qty": 295,
+          "price": 9
+        },
+        {
+          "name": "Cable run in flexible conduit, 3×1.5mm² (≈14 AWG)",
+          "unit": "ft",
+          "qty": 361,
+          "price": 9
+        },
+        {
+          "name": "Device box installation, hollow wall",
+          "unit": "ea",
+          "qty": 24,
+          "price": 51
+        },
+        {
+          "name": "Surface-mount light fixture installation",
+          "unit": "ea",
+          "qty": 6,
+          "price": 188
+        },
+        {
+          "name": "Surface-mount panel installation, up to 36 modules",
+          "unit": "ea",
+          "qty": 1,
+          "price": 600
+        },
+        {
+          "name": "1-pole circuit breaker installation",
+          "unit": "ea",
+          "qty": 6,
+          "price": 150
+        }
+      ]
+    }
+  ]
+}

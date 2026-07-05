@@ -1,0 +1,5 @@
+# Optional — only for the ADK proof (adk_orchestrator.py). The core pipeline does
+# NOT need this; keep the main requirements.txt lean. Install with:
+#     pip install -r requirements-adk.txt
+# Then launch the A2A agents + MCP server and run: python adk_orchestrator.py
+google-adk==2.3.0

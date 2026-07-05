@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="/vendor/tailwindcss-play.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     theme: { extend: {
@@ -30,7 +30,7 @@
     } },
   };
 </script>
-<script src="/vendor/lucide.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <style type="text/tailwindcss">
   @layer base {
     body { @apply bg-[#F5F7FA] text-gray-900 antialiased; font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif; }
@@ -334,7 +334,6 @@
           </div>
         </div>
         <div id="econOut" class="space-y-3"></div>
-        <div id="opsLine" class="no-print text-xs text-gray-400 tabular-nums"></div>
       </div>
     </div>
 
@@ -356,6 +355,7 @@
         <button class="docbtn" data-doc="proposal">Proposal</button>
         <button class="docbtn" data-doc="contract">Contract</button>
         <button class="docbtn" data-doc="invoice">Invoice</button>
+        <button class="docbtn" data-doc="shop_order">Shop order</button>
         <button class="btn-primary ml-auto" onclick="window.print()"><i data-lucide="printer" style="width:15px;height:15px"></i> Print / PDF</button>
       </div>
     </div>
@@ -604,23 +604,10 @@ $('buildBtn').onclick = async () => {
     PROJECT=d.project; DOCS=d.documents; ECON=d.economics;
     LINES = (d.documents.commercial_proposal?.lines || []).map(l => ({name:l.name, unit:l.unit, qty:Math.round(Number(l.qty)||0), price:Math.round(Number(l.price)||0)}));
     renderTable(); resetPrice();      // R = estimate total
-    go(5); scheduleRecompute(); loadOps();
+    go(5); scheduleRecompute();
   } catch (e) { err('buildErr', e.message); }
   finally { busyBtn($('buildBtn'), 'Build estimate', false); }
 };
-
-// Run stats (AgentOps): what this estimate cost — LLM calls, tokens, ~$ and
-// guardrail events, aggregated from the agents' per-process budgets (GET /ops).
-async function loadOps() {
-  try {
-    const r = await fetch('/ops'); if (!r.ok) return;
-    const t = (await r.json()).totals || {};
-    const cost = t.approx_cost_usd != null ? ` · ~$${t.approx_cost_usd.toFixed(2)}` : '';
-    $('opsLine').textContent = `Run stats: ${t.llm_calls||0} LLM calls · ` +
-      `${(t.total_tokens||0).toLocaleString('en-US')} tokens${cost} · ` +
-      `${t.guardrail_events||0} guardrail events`;
-  } catch (e) { /* observability is best-effort — never block the estimate */ }
-}
 
 // ── Step 5a: estimate table (editable) ──────────────────────────────────────
 function tableTotal() { return LINES.reduce((s,l)=> s + lineSum(l), 0); }
@@ -865,6 +852,20 @@ function renderDoc(type) {
       + `<div class="border border-gray-300 rounded p-3 my-3 text-xs text-gray-600 leading-relaxed"><b>NOTICE OF RIGHT TO CANCEL.</b> You, the Client, may cancel this transaction, without penalty or obligation, within THREE (3) BUSINESS DAYS from the date above. To cancel, deliver written notice to Contractor at the address above before midnight of the third business day.</div>`
       + `<div class="flex flex-col sm:flex-row sm:justify-between gap-6 mt-8 text-sm"><div>CONTRACTOR<br>${COMPANY.legal}<br><br>_______________________<br>Authorized signature · Date: __________</div>`
       + `<div>CLIENT<br>${c.client}<br><br>_______________________<br>Signature · Date: __________</div></div>`;
+  } else if (type === 'shop_order') {
+    // Pass-through materials the Client buys — from the Document Factory's shop_order
+    // (falls back to the project's materials for saved demos, where DOCS is null). No prices.
+    const mats = (DOCS && DOCS.shop_order) || (PROJECT && PROJECT.materials) || [];
+    const rows = mats.length
+      ? mats.map(m => `<tr class="border-b border-gray-100"><td class="py-1.5">${m.name||''}</td><td class="py-1.5 text-center text-gray-500">${m.unit||''}</td><td class="py-1.5 text-right tabular-nums">${Math.round(Number(m.qty)||0)}</td></tr>`).join('')
+      : `<tr><td class="py-3 text-gray-400" colspan="3">No pass-through materials on this project.</td></tr>`;
+    html = letterhead()
+      + `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4"><div><div class="text-lg font-800">SHOP ORDER</div><div class="text-xs text-gray-500">No. ${PROP_NUM}</div></div>`
+      + `<div class="text-right text-xs text-gray-500">Date: ${c.date}<br>Job site: ${c.jaddr}</div></div>`
+      + `<div class="text-xs font-700 text-gray-400 uppercase tracking-wider mb-1">Materials to purchase</div>`
+      + `<p class="text-sm text-gray-600 mb-3 leading-relaxed">Client-supplied materials for the electrical work at ${c.jaddr}. Quantities are estimates; confirm against the final layout before purchase.</p>`
+      + `<div class="overflow-x-auto"><table class="w-full text-sm min-w-[420px]"><thead><tr class="border-b border-gray-300 text-xs text-gray-500"><th class="text-left py-1.5">Material</th><th class="py-1.5 w-14">Unit</th><th class="py-1.5 w-16 text-right">Qty</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      + `<p class="mt-4 text-xs text-gray-500 leading-relaxed">Prepared by ${COMPANY.legal} · ${COMPANY.phone}. Materials are supplied by the Client unless otherwise agreed; prices are set by the supplier.</p>`;
   } else {
     html = letterhead()
       + `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">`
