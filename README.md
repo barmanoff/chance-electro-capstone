@@ -88,7 +88,8 @@ material spec and the labor price — an NEC-aligned estimating heuristic, not a
 Python 3.11, dependencies via [uv](https://github.com/astral-sh/uv):
 
 ```bash
-cd capstone
+git clone https://github.com/barmanoff/chance-electro-capstone.git
+cd chance-electro-capstone
 uv venv && uv pip install -r requirements.txt
 
 # Web UI (recommended) — open http://localhost:8080
@@ -112,6 +113,11 @@ python adk_orchestrator.py
 `CAPSTONE_MOCK=1` runs the whole A2A pipeline with deterministic mocks — a grader can
 reproduce the demo without an API key or any spend. For live runs, copy `.env.example` to
 `.env` and set `ANTHROPIC_API_KEY` (never committed — `.env` is git-ignored).
+
+The public demo at https://electro.team247.online runs the **real** pipeline behind a small
+spend ceiling (the budget guardrail). If the ceiling is ever hit you'll get a clean HTTP 400
+refusal — that guardrail working as designed; the keyless mock run above reproduces
+everything locally at zero cost.
 
 The launchers start the MCP pricing server first, then the three agents (they are its
 clients), then the web UI, freeing their ports first so a stale process can't answer.
